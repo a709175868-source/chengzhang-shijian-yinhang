@@ -3,1160 +3,1460 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="成长时间银行免登录测试版：完成任务赚时间，用时间钱包申请玩手机。">
+<meta name="color-scheme" content="light">
+<meta name="description" content="成长时间银行免登录完整测试版：完成任务赚时间，家长低负担审核，时间钱包申请玩手机。">
 <link rel="icon" href="data:,">
-<title>成长时间银行 · 免登录测试版</title>
+<title>成长时间银行 · 免登录完整版</title>
 <style>
-:root{
-  --bg:#e8f2ec; --bg2:#dcebe2; --card:#ffffff; --card2:#f3f8f5;
-  --ink:#17352a; --sub:#5d7a6e; --line:#d7e6dd;
-  --green:#0c7a5c; --green-d:#075c45; --green-dd:#063f31;
-  --coral:#f26d4d; --coral-d:#d95436; --amber:#f2b23e; --amber-bg:#fdf3dc;
-  --red:#d64545; --shadow:0 10px 28px rgba(7,60,45,.12);
-  --radius:20px;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0d1f19; --bg2:#0a1813; --card:#163128; --card2:#1b3a2f;
-    --ink:#e9f5ef; --sub:#a7c4b6; --line:#27503f; --amber-bg:#3a2f14;
-    --shadow:0 10px 28px rgba(0,0,0,.35); }
-}
+:root{--bg:#e7f3ec;--bg2:#d9ecdf;--card:#fff;--card2:#f2f8f4;--ink:#17352a;--sub:#5d7a6e;--line:#d5e5db;
+--pri:#0c7a5c;--pri-d:#075c45;--pri-dd:#063f31;--acc:#f26d4d;--acc-d:#d95436;--amber:#f2b23e;--amber-bg:#fdf3dc;
+--red:#d64545;--blue:#2f7fd0;--purple:#7a5fd0;--shadow:0 10px 28px rgba(7,60,45,.13);--r:20px}
+body[data-age="6-8"]{--bg:#fff3e2;--bg2:#ffe3ec;--pri:#e86a92;--pri-d:#c94f78;--pri-dd:#8f3355;--acc:#ff8a3d;--acc-d:#e56f22;--line:#f3d9c8;--card2:#fff7ec;--ink:#4a2c33;--sub:#96707c;--r:26px}
+body[data-age="12-14"]{--bg:#e9ecf7;--bg2:#dde4f5;--pri:#4353b8;--pri-d:#33419a;--pri-dd:#232c6b;--acc:#0ea5a4;--acc-d:#0b8584;--line:#d3daf0;--card2:#f2f4fc;--ink:#20264a;--sub:#66709c;--r:16px}
+body[data-theme="ocean"]{--bg:#e0f2f7;--bg2:#cdeaf3;--pri:#0e7fa8;--pri-d:#0a6485;--pri-dd:#074a63;--acc:#ff9f43}
+body[data-theme="grape"]{--bg:#f1eafd;--bg2:#e4d7fb;--pri:#7a5fd0;--pri-d:#6247b5;--pri-dd:#46317f;--acc:#f26d9d}
+body[data-theme="sunset"]{--bg:#fdeee2;--bg2:#fadfc9;--pri:#d96c2c;--pri-d:#b8551d;--pri-dd:#7d3a12;--acc:#e14b6a}
+body.parent{--bg:#eef1f4;--bg2:#e4e9ee;--card:#fff;--card2:#f5f7f9;--ink:#1c2733;--sub:#64748a;--line:#dde4ea;
+--pri:#0f766e;--pri-d:#0b5f58;--pri-dd:#123c3a;--acc:#e0653a;--r:16px;--shadow:0 8px 24px rgba(20,40,60,.10)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--ink);
-  padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh;
+padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 input,select,textarea{min-height:44px}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.wrap{max-width:600px;margin:0 auto;padding:16px 16px 8px}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 8px}
 svg.ic{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 svg.ic.fill{fill:currentColor;stroke:none}
-
-/* header */
-.top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
-.avatar{width:52px;height:52px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 14px}
+.avatar{width:52px;height:52px;border-radius:16px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
 .avatar svg{width:28px;height:28px}
-.hello{flex:1;min-width:0}
-.hello h1{font-size:21px;margin:0;line-height:1.25}
+.hello{flex:1;min-width:0}.hello h1{font-size:21px;margin:0;line-height:1.25}
 .hello p{margin:3px 0 0;color:var(--sub);font-size:13px}
-.mode-btn{background:var(--green-dd);color:#fff;border-radius:999px;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;gap:7px;flex:none}
-.mode-btn.parent{background:var(--amber);color:#4a3200}
+.mode-btn{background:var(--pri-dd);color:#fff;border-radius:999px;padding:0 16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;flex:none}
+body.parent .mode-btn{background:var(--amber);color:#4a3200}
 .free-tag{display:inline-block;background:var(--amber-bg);color:#8a5d00;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
-@media (prefers-color-scheme: dark){.free-tag{color:var(--amber)}}
-
-/* wallet */
-.wallet{background:linear-gradient(140deg,var(--green-dd),var(--green) 75%);color:#fff;border-radius:26px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.wallet::after{content:"";position:absolute;right:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08)}
+.wallet{background:linear-gradient(140deg,var(--pri-dd),var(--pri) 78%);color:#fff;border-radius:26px;padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.wallet::after{content:"";position:absolute;right:-70px;bottom:-90px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.09)}
 .wallet .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
-.wallet .label{opacity:.85;font-size:14px;display:flex;gap:7px;align-items:center}
-.balance{font-size:56px;font-weight:800;line-height:1.05;margin:6px 0 2px}
+.wallet .label{opacity:.88;font-size:14px;display:flex;gap:7px;align-items:center}
+.balance{font-size:54px;font-weight:800;line-height:1.05;margin:6px 0 2px}
 .balance small{font-size:20px;font-weight:700}
-.wallet .meta{opacity:.85;font-size:13px}
+.wallet .meta{opacity:.88;font-size:13px;line-height:1.6}
 .ring{width:96px;height:96px;flex:none;position:relative}
 .ring svg{transform:rotate(-90deg)}
 .ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring .num b{font-size:24px;line-height:1}
-.ring .num span{font-size:11px;opacity:.85;margin-top:3px}
-.wallet .actions{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1}
-.btn-play{flex:1.4;background:var(--coral);color:#fff;border-radius:999px;font-size:17px;font-weight:800;padding:14px 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn-play:active{background:var(--coral-d)}
-.btn-ghost-w{flex:1;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;font-weight:700;padding:14px 8px}
-.wallet .rule{margin-top:13px;font-size:12.5px;opacity:.85;position:relative;z-index:1;line-height:1.55}
-
-/* generic */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(7,60,45,.05)}
-.card h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
-.card .hint{color:var(--sub);font-size:13px;margin:0 0 10px;line-height:1.55}
-.banner{border-radius:16px;padding:13px 15px;margin-top:14px;font-size:14px;line-height:1.55;display:flex;gap:10px;align-items:flex-start}
+.ring .num b{font-size:24px;line-height:1}.ring .num span{font-size:11px;opacity:.88;margin-top:3px}
+.wallet .actions{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1;flex-wrap:wrap}
+.btn-play{flex:1.4;min-width:150px;background:var(--acc);color:#fff;border-radius:999px;font-size:17px;font-weight:800;padding:14px 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-ghost-w{flex:1;min-width:110px;background:rgba(255,255,255,.17);color:#fff;border-radius:999px;font-weight:700;padding:14px 8px}
+.wallet .rule{margin-top:13px;font-size:12.5px;opacity:.88;position:relative;z-index:1;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px;box-shadow:0 2px 10px rgba(7,60,45,.05)}
+.card h2{font-size:17px;margin:0 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:16px 0 6px}
+.hint{color:var(--sub);font-size:13px;margin:0 0 10px;line-height:1.6}
+.banner{border-radius:16px;padding:13px 15px;margin-top:14px;font-size:14px;line-height:1.6;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
 .banner.amber{background:var(--amber-bg);color:#7a5200}
 .banner.green{background:#dcf2e6;color:#075c45}
 .banner.red{background:#fde3e3;color:#8f2424}
-@media (prefers-color-scheme: dark){
-  .banner.amber{color:var(--amber)} .banner.green{background:#123c2d;color:#9fe3c6} .banner.red{background:#402020;color:#ffb3b3}
-}
-.banner b{font-weight:800}
-.banner .grow{flex:1}
+.banner .grow{flex:1;min-width:180px}
 .pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--card2);color:var(--sub);border:1px solid var(--line)}
 .pill.ok{background:#dcf2e6;color:#075c45;border-color:transparent}
 .pill.wait{background:var(--amber-bg);color:#8a5d00;border-color:transparent}
 .pill.no{background:#fde3e3;color:#a12b2b;border-color:transparent}
-@media (prefers-color-scheme: dark){.pill.ok{background:#123c2d;color:#9fe3c6}.pill.wait{color:var(--amber)}.pill.no{background:#402020;color:#ffb3b3}}
-.btn{background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn:active{background:var(--green-d)}
-.btn.coral{background:var(--coral)} .btn.coral:active{background:var(--coral-d)}
-.btn.soft{background:var(--card2);color:var(--green-d);border:1px solid var(--line)}
-@media (prefers-color-scheme: dark){.btn.soft{color:#9fe3c6}}
+.btn{background:var(--pri);color:#fff;border-radius:999px;padding:11px 18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:active{background:var(--pri-d)}
+.btn.acc{background:var(--acc)}.btn.acc:active{background:var(--acc-d)}
+.btn.soft{background:var(--card2);color:var(--pri-d);border:1px solid var(--line)}
 .btn.danger{background:#fde3e3;color:#a12b2b}
-@media (prefers-color-scheme: dark){.btn.danger{background:#402020;color:#ffb3b3}}
-.btn.small{padding:8px 15px;font-size:14px;min-height:40px}
+.btn.small{padding:8px 14px;font-size:14px;min-height:40px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn.block{width:100%}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:13px}
-.stat b{font-size:23px;display:block;line-height:1.15}
-.stat span{color:var(--sub);font-size:12.5px}
-.empty{color:var(--sub);text-align:center;padding:20px 8px;font-size:14px;line-height:1.6}
-
-/* tasks */
-.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:10px 0 4px}
-.seg button{flex:1;border-radius:999px;font-weight:700;color:var(--sub);padding:9px 4px;font-size:14px}
-.seg button.on{background:var(--green);color:#fff}
-.task{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
-.task:last-child{border-bottom:0}
-.task .tic{width:44px;height:44px;border-radius:14px;background:#dcf2e6;color:var(--green-d);display:grid;place-items:center;flex:none}
-@media (prefers-color-scheme: dark){.task .tic{background:#123c2d;color:#9fe3c6}}
-.task .grow{flex:1;min-width:0}
-.task .name{font-weight:700;font-size:15.5px}
-.task .sub{color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.45}
-.reward{color:var(--green-d);font-weight:800;white-space:nowrap;font-size:14px}
-@media (prefers-color-scheme: dark){.reward{color:#9fe3c6}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:420px){.grid3{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:13px;min-width:0}
+.stat b{font-size:22px;display:block;line-height:1.2;word-break:break-word}
+.stat span{color:var(--sub);font-size:12.5px;line-height:1.5}
+.empty{color:var(--sub);text-align:center;padding:20px 8px;font-size:14px;line-height:1.7}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px;margin:10px 0 6px;flex-wrap:wrap}
+.seg button{flex:1;border-radius:999px;font-weight:700;color:var(--sub);padding:9px 4px;font-size:14px;white-space:nowrap}
+.seg button.on{background:var(--pri);color:#fff}
+.rowitem{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rowitem:last-child{border-bottom:0}
+.tic{width:44px;height:44px;border-radius:14px;background:var(--card2);border:1px solid var(--line);color:var(--pri-d);display:grid;place-items:center;flex:none;font-weight:800;font-size:17px}
+.tic.amber{background:var(--amber-bg);color:#c98a00;border-color:transparent}
+.grow{flex:1;min-width:150px}
+.name{font-weight:700;font-size:15.5px;line-height:1.4;word-break:break-word}
+.sub{color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.55;word-break:break-word}
+.reward{color:var(--pri-d);font-weight:800;white-space:nowrap;font-size:14px}
 .reward .star{color:#c98a00}
-
-/* wishes */
-.wish{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line)}
-.wish:last-child{border-bottom:0}
-.wish .grow{flex:1;min-width:0}
-.wish .name{font-weight:700;font-size:15.5px;word-break:break-word}
-.wish .sub{color:var(--sub);font-size:12.5px;margin-top:2px;line-height:1.45}
-.icon-btn{width:42px;height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;color:var(--sub);flex:none}
-
-/* forms */
 label.f{display:block;font-size:13px;font-weight:700;color:var(--sub);margin:12px 0 6px}
-input[type=text],input[type=number],input[type=password],input[type=time],select,textarea{
-  width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--card);font-size:16px}
+input[type=text],input[type=number],input[type=password],input[type=time],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;background:var(--card);font-size:16px}
 textarea{min-height:76px;resize:vertical;line-height:1.55}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:700;font-size:14.5px}
-.chip.on{background:var(--green);border-color:var(--green);color:#fff}
-.chip.on.coral{background:var(--coral);border-color:var(--coral)}
-.form-actions{display:flex;gap:10px;margin-top:16px}
-.form-actions .btn{flex:1}
-
-/* device / records */
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 15px;font-weight:700;font-size:14.5px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip.on.acc{background:var(--acc);border-color:var(--acc)}
+.form-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.form-actions .btn{flex:1;min-width:120px}
 .kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-.kv:last-child{border-bottom:0}
-.kv span{color:var(--sub);flex:none}
-.kv b{text-align:right;word-break:break-all}
-.rec{display:flex;gap:11px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
-.rec:last-child{border-bottom:0}
-.rec .grow{flex:1;min-width:0}
-.rec .sub{color:var(--sub);font-size:12.5px;margin-top:2px}
+.kv:last-child{border-bottom:0}.kv span{color:var(--sub);flex:none}.kv b{text-align:right;word-break:break-all}
 .bar{height:10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .4s}
-.bar i.over{background:var(--red)}
-
-/* timer */
-.timer-big{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin:8px 0 2px}
-.timer-sub{text-align:center;color:var(--sub);font-size:13.5px}
-
-/* bottom nav */
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .4s}
+.bar i.over{background:var(--red)}.bar i.amber{background:var(--amber)}
+.switch-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.switch-row:last-child{border-bottom:0}
+.switch{width:54px;height:32px;border-radius:99px;background:#cfd8d2;position:relative;flex:none;min-height:32px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch.on{background:var(--pri)}.switch.on::after{left:25px}
+.stepper{display:inline-flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:50%;background:var(--card2);border:1.5px solid var(--line);font-size:20px;font-weight:800;color:var(--pri-d)}
+.stepper b{min-width:86px;text-align:center;font-size:17px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);
-  padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
-nav.tabs .in{max-width:600px;margin:0 auto;display:flex}
-nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);font-size:12px;font-weight:700;border-radius:14px;padding:7px 2px;min-height:54px;position:relative}
-nav.tabs button.on{color:var(--green-d)}
-@media (prefers-color-scheme: dark){nav.tabs button.on{color:#9fe3c6}}
-nav.tabs .dot{position:absolute;top:5px;right:calc(50% - 20px);background:var(--coral);color:#fff;border-radius:99px;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
-
-/* sheet / modal */
-.overlay{position:fixed;inset:0;background:rgba(4,30,22,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+nav.tabs .in{max-width:640px;margin:0 auto;display:flex}
+nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--sub);font-size:12px;font-weight:700;border-radius:14px;padding:7px 1px;min-height:54px;position:relative;min-width:0}
+nav.tabs button.on{color:var(--pri-d)}
+nav.tabs .dot{position:absolute;top:4px;right:calc(50% - 22px);background:var(--acc);color:#fff;border-radius:99px;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 5px}
+.overlay{position:fixed;inset:0;background:rgba(4,30,22,.56);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .overlay.show{display:flex}
-.sheet{background:var(--card);width:100%;max-width:600px;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  max-height:92vh;overflow-y:auto;animation:up .22s ease}
+.sheet{background:var(--card);width:100%;max-width:640px;border-radius:26px 26px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+max-height:94vh;overflow-y:auto;animation:up .22s ease}
 @keyframes up{from{transform:translateY(26px);opacity:.6}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion: reduce){.sheet{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}html{scroll-behavior:auto}}
 .sheet h2{margin:0 0 4px;font-size:19px}
-.sheet .hint{color:var(--sub);font-size:13.5px;margin:0;line-height:1.55}
 .pin-dots{display:flex;gap:12px;justify-content:center;margin:20px 0 6px}
 .pin-dots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--line)}
-.pin-dots i.on{background:var(--green);border-color:var(--green)}
+.pin-dots i.on{background:var(--pri);border-color:var(--pri)}
 .pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:14px auto 4px}
 .pin-pad button{background:var(--card2);border:1px solid var(--line);border-radius:16px;font-size:22px;font-weight:700;padding:14px 0;min-height:58px}
-.toast{position:fixed;left:50%;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);
-  background:var(--green-dd);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
+.toast{position:fixed;left:50%;bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(16px);
+background:var(--pri-dd);color:#fff;border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;z-index:90;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-section.page{display:none}
-section.page.on{display:block}
 .foot{color:var(--sub);font-size:12.5px;text-align:center;line-height:1.7;margin:20px 6px 4px}
-@media (min-width:640px){.wrap{padding-top:26px}.balance{font-size:64px}}
+.thumb{width:74px;height:74px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+/* fullscreen timer */
+#timerFull{position:fixed;inset:0;z-index:70;background:linear-gradient(160deg,var(--pri-dd),var(--pri));color:#fff;display:none;
+flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#timerFull.show{display:flex}
+#timerFull .big{font-size:clamp(64px,18vw,110px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05}
+#timerFull .bar{width:min(420px,88vw);background:rgba(255,255,255,.25);border:0;height:12px}
+#timerFull .bar i{background:var(--amber)}
+#timerWarn{font-size:18px;font-weight:800;background:rgba(255,255,255,.16);border-radius:999px;padding:10px 20px;margin-top:16px;display:none}
+#timerWarn.show{display:block}
+/* games */
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+@media(max-width:420px){.game-grid{grid-template-columns:repeat(3,1fr)}}
+.gcell{aspect-ratio:1;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);font-size:30px;display:grid;place-items:center;min-height:56px;padding:0}
+.gcell.open{background:#fff;border-color:var(--amber)}
+.gcell.done{background:#dcf2e6;border-color:var(--pri);opacity:.75}
+.gcell.lit{background:var(--amber);border-color:var(--amber-d,#c98a00)}
+.gcell.sel{outline:3px solid var(--acc)}
+.maze{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px;max-width:380px;margin-left:auto;margin-right:auto}
+.maze div{aspect-ratio:1;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-size:20px}
+.maze .wall{background:var(--pri-dd)}
+.maze .goal{background:var(--amber-bg)}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);gap:8px;justify-content:center;margin-top:14px}
+.dpad button{height:54px;border-radius:16px;background:var(--card2);border:1.5px solid var(--line);font-size:20px;font-weight:800;color:var(--pri-d)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font-weight:700;margin-top:10px;font-size:16px}
+.opt.right{background:#dcf2e6;border-color:var(--pri)}
+.opt.wrong{background:#fde3e3;border-color:var(--red)}
+.sortitem{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;background:var(--card);font-weight:700}
+.sortitem .n{width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.react-pad{height:190px;border-radius:24px;display:grid;place-items:center;font-size:21px;font-weight:800;color:#fff;background:#b9c4bd;margin-top:14px;width:100%}
+.react-pad.wait{background:var(--acc)}.react-pad.go{background:var(--pri)}
+/* growth */
+.tree-wrap{text-align:center;padding:6px 0 0}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.badge{border:1.5px solid var(--line);border-radius:18px;padding:14px 8px;text-align:center;background:var(--card2)}
+.badge .bi{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:#e3e9e5;color:#93a69b;font-weight:800;font-size:19px}
+.badge.earned{background:var(--amber-bg);border-color:var(--amber)}
+.badge.earned .bi{background:var(--amber);color:#6b4700}
+.badge b{font-size:13.5px;display:block}.badge span{font-size:11.5px;color:var(--sub);line-height:1.5;display:block;margin-top:3px}
+.map-path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.map-node{width:52px;height:52px;border-radius:50%;border:2px solid var(--line);background:var(--card2);display:grid;place-items:center;font-weight:800;color:var(--sub);flex:none;font-size:13px;text-align:center}
+.map-node.done{background:var(--pri);border-color:var(--pri);color:#fff}
+.map-node.now{border-color:var(--amber);background:var(--amber-bg);color:#8a5d00;box-shadow:0 0 0 4px rgba(242,178,62,.25)}
+.map-link{flex:1;min-width:12px;height:3px;background:var(--line);border-radius:9px}
+.praise-card{background:linear-gradient(140deg,#fff7e0,#ffe9ef);border:1.5px solid var(--amber);border-radius:18px;padding:14px 16px;margin-top:10px;color:#5b3a12}
+body.parent .praise-card{background:var(--amber-bg)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:14px}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;height:100%;justify-content:flex-end}
+.chart .bars{display:flex;align-items:flex-end;gap:3px;height:96px}
+.chart .b1,.chart .b2{width:13px;border-radius:6px 6px 0 0;min-height:3px}
+.chart .b1{background:var(--pri)}.chart .b2{background:var(--acc)}
+.chart span{font-size:11px;color:var(--sub)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--sub);margin-top:8px;flex-wrap:wrap}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:-1px;margin-right:5px}
+.wheel{width:190px;height:190px;border-radius:50%;margin:14px auto;border:10px solid var(--amber-bg);
+background:conic-gradient(#f26d4d 0 60deg,#f2b23e 60deg 120deg,#0c7a5c 120deg 180deg,#2f7fd0 180deg 240deg,#7a5fd0 240deg 300deg,#e86a92 300deg 360deg);
+display:grid;place-items:center;transition:transform 2.6s cubic-bezier(.15,.9,.25,1)}
+.wheel .hub{width:78px;height:78px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;color:#8a5d00;text-align:center;font-size:14px;padding:6px}
+.theme-swatch{height:54px;border-radius:14px;margin-bottom:8px}
+details{border:1px solid var(--line);border-radius:16px;padding:13px 15px;margin-top:10px;background:var(--card2)}
+summary{font-weight:800;cursor:pointer;min-height:28px}
+details p{color:var(--sub);font-size:13.5px;line-height:1.75;margin:8px 0 2px}
+@media(min-width:640px){.wrap{padding-top:26px}.balance{font-size:64px}}
 </style>
 </head>
-<body>
+<body data-age="9-11">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5Z"/><path d="M12 11c0-3.6 2.6-6 7-6 0 4.2-2.3 6.4-7 6Z"/></symbol>
-  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.4"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
-  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M10.5 17.8h3"/></symbol>
-  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10s-4.5.2-4.5-2.6C7.5 4.8 12 5.5 12 10Zm0 0s4.5.2 4.5-2.6C16.5 4.8 12 5.5 12 10Z"/></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></symbol>
-  <symbol id="i-task" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m9 13 2 2 4-4.5"/></symbol>
-  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m14.5 7.5 3 3"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-2.7 1.7-4.6 3-6.3.4 1.2 1.1 2.1 2 2.7C10.3 8 11.2 5 14 3c-.3 2.6.7 4.3 2 6 1.1 1.5 2.5 3.2 2.5 5.8C18.5 18.4 15.9 21 12 21Z"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18H6.5A1.5 1.5 0 0 0 5 19.5 1.5 1.5 0 0 0 6.5 21H19Z"/></symbol>
-  <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="1.8"/><path d="m13 8-3.2 3L7 9.5M9.8 11 8 15l-3.5 2M8 15l3 2.5 1 4M13 8l2.8 2.5L19 12M9.8 11l3.7 1 2 3.5"/></symbol>
-  <symbol id="i-home2" viewBox="0 0 24 24"><path d="M4 20h16M6 20v-7l6-5 6 5v7"/><path d="M10 20v-4h4v4"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.9-8 10.9Z"/></symbol>
-  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5L20 3v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5Z"/><path d="M12 11c0-3.6 2.6-6 7-6 0 4.2-2.3 6.4-7 6Z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1.4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5Z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="3" width="15" height="18" rx="2.5"/><path d="M10.5 17.8h3"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4"/><path d="M6 14v7h12v-7M12 10v11M12 10s-4.5.2-4.5-2.6C7.5 4.8 12 5.5 12 10Zm0 0s4.5.2 4.5-2.6C16.5 4.8 12 5.5 12 10Z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></symbol>
+<symbol id="i-task" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="m9 13 2 2 4-4.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z"/><path d="m14.5 7.5 3 3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-2.7 1.7-4.6 3-6.3.4 1.2 1.1 2.1 2 2.7C10.3 8 11.2 5 14 3c-.3 2.6.7 4.3 2 6 1.1 1.5 2.5 3.2 2.5 5.8C18.5 18.4 15.9 21 12 21Z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18H6.5A1.5 1.5 0 0 0 5 19.5 1.5 1.5 0 0 0 6.5 21H19Z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".6"/><circle cx="18.5" cy="14" r=".6"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S4 15.3 4 9.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.9-8 10.9Z"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></symbol>
+<symbol id="i-lib" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H20v15H5.5A1.5 1.5 0 0 0 4 20.5Z"/><path d="M8 8h8M8 12h5"/></symbol>
 </svg>
-
 <div class="wrap">
-  <header class="top">
-    <div class="avatar"><svg class="ic"><use href="#i-sprout"/></svg></div>
-    <div class="hello">
-      <h1 id="helloName">你好！</h1>
-      <p><span class="free-tag">免登录测试版</span> <span id="helloSub"></span></p>
-    </div>
-    <button class="mode-btn" id="modeBtn" type="button"></button>
-  </header>
+<header class="top">
+<div class="avatar"><svg class="ic"><use href="#i-sprout"/></svg></div>
+<div class="hello"><h1 id="helloName">你好！</h1><p><span class="free-tag">免登录完整版</span> <span id="helloSub"></span></p></div>
+<button class="mode-btn" id="modeBtn" type="button"></button>
+</header>
+<main id="app"></main>
+<p class="foot">成长时间银行 · 完成任务赚时间，先成长后娱乐<br>数据只存在这台设备，不用注册登录</p>
+</div>
+<nav class="tabs" aria-label="主导航"><div class="in" id="tabBar"></div></nav>
 
-  <!-- HOME -->
-  <section class="page on" id="page-home">
-    <div class="wallet">
-      <div class="row">
-        <div>
-          <div class="label"><svg class="ic"><use href="#i-wallet"/></svg>我的时间钱包</div>
-          <div class="balance"><span id="balanceNum">0</span> <small>分钟</small></div>
-          <div class="meta" id="walletMeta"></div>
-        </div>
-        <div class="ring" aria-hidden="true">
-          <svg width="96" height="96" viewBox="0 0 96 96">
-            <circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/>
-            <circle id="ringArc" cx="48" cy="48" r="40" fill="none" stroke="#f2b23e" stroke-width="9"
-              stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/>
-          </svg>
-          <div class="num"><b id="ringNum">0</b><span>今日还能玩</span></div>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn-play" id="playBtn" type="button"><svg class="ic fill"><use href="#i-play"/></svg>我要玩手机</button>
-        <button class="btn-ghost-w" id="eyeBtn" type="button"><svg class="ic"><use href="#i-eye"/></svg> 护眼小站</button>
-      </div>
-      <div class="rule" id="walletRule"></div>
-    </div>
-
-    <div id="homeAlerts"></div>
-
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-flame"/></svg>今日成长</h2>
-      <div class="grid2" style="margin-top:10px">
-        <div class="stat"><b id="statEarned">0 分钟</b><span>今天赚到的时间</span></div>
-        <div class="stat"><b id="statStars">0 星</b><span>星星（换愿望用）</span></div>
-        <div class="stat"><b id="statTasks">0 个</b><span>今天完成的任务</span></div>
-        <div class="stat"><b id="statUsed">0 分钟</b><span>今天已玩时长</span></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-task"/></svg>今天先做这几件</h2>
-      <p class="hint">做完点「打卡」，家长确认后时间自动进钱包。</p>
-      <div id="homeTasks"></div>
-      <button class="btn soft block" type="button" data-goto="tasks" style="margin-top:12px">看全部任务</button>
-    </div>
-
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-gift"/></svg>我的愿望</h2>
-      <p class="hint">愿望可以自己写、自己改，用星星兑换。</p>
-      <div id="homeWishes"></div>
-      <button class="btn soft block" type="button" data-goto="wishes" style="margin-top:12px">编辑我的愿望</button>
-    </div>
-  </section>
-
-  <!-- TASKS -->
-  <section class="page" id="page-tasks">
-    <div class="card" style="margin-top:0">
-      <h2><svg class="ic"><use href="#i-task"/></svg>任务打卡赚时间</h2>
-      <p class="hint">按年龄选一档。打卡后等家长确认，时间与星星自动到账，不用家长逐个算。</p>
-      <div class="seg" id="ageSeg" role="tablist" aria-label="年龄档">
-        <button type="button" data-age="6-8">6—8 岁</button>
-        <button type="button" data-age="9-11">9—11 岁</button>
-        <button type="button" data-age="12-14">12—14 岁</button>
-      </div>
-      <div id="taskList"></div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-heart"/></svg>家长陪同任务</h2>
-      <p class="hint">和爸爸妈妈一起完成，奖励更多，也更开心。</p>
-      <div id="togetherList"></div>
-    </div>
-    <div class="card" id="ageGamesCard">
-      <h2>学习闯关小游戏</h2>
-      <p class="hint" id="gameHint"></p>
-      <div id="gameBox"></div>
-    </div>
-    <div class="card">
-      <h2>我的兴趣标签</h2>
-      <p class="hint">自己选喜欢的，任务会优先推荐相关内容，不按性别锁定。</p>
-      <div class="chips" id="interestChips"></div>
-    </div>
-  </section>
-
-
-  <!-- WISHES -->
-  <section class="page" id="page-wishes">
-    <div class="card" style="margin-top:0">
-      <h2><svg class="ic"><use href="#i-gift"/></svg>我的愿望清单</h2>
-      <p class="hint">愿望自己写、自己改、自己删。星星够了就能兑换，家长确认后兑现。奖励是益智趣味类，不用钱。</p>
-      <div id="wishList"></div>
-    </div>
-    <div class="card">
-      <h2 id="wishFormTitle"><svg class="ic"><use href="#i-plus"/></svg>写一个新愿望</h2>
-      <label class="f" for="wishName">愿望名称</label>
-      <input type="text" id="wishName" maxlength="40" placeholder="例如：周末去公园放风筝">
-      <label class="f" for="wishStars">需要多少星星</label>
-      <input type="number" id="wishStars" min="1" max="999" value="20" inputmode="numeric">
-      <label class="f" for="wishNote">备注（可选）</label>
-      <input type="text" id="wishNote" maxlength="60" placeholder="例如：和爸爸一起去">
-      <div class="form-actions">
-        <button class="btn soft" type="button" id="wishCancel" style="display:none">取消编辑</button>
-        <button class="btn" type="button" id="wishSave">保存愿望</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- PARENT -->
-  <section class="page" id="page-parent">
-    <div id="parentAlerts"></div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-check"/></svg>待确认（一键批量）</h2>
-      <p class="hint">低负担审核：扫一眼，没问题点「全部通过」，时间自动进钱包。</p>
-      <div id="pendingList"></div>
-      <button class="btn block" type="button" id="approveAll" style="margin-top:12px">全部通过</button>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-clock"/></svg>设备使用统计</h2>
-      <p class="hint">自动区分手机 / 平板 / 电脑，统计申请通过后的实际游玩时长；其他 App 的时长网页读不到，可在下方手动补记对照上限。</p>
-      <div id="usageStats"></div>
-      <label class="f">手动补记其他 App 用时</label>
-      <div class="chips" id="manualDevice">
-        <button type="button" class="chip on" data-v="手机">手机</button>
-        <button type="button" class="chip" data-v="平板">平板</button>
-        <button type="button" class="chip" data-v="电脑">电脑</button>
-      </div>
-      <label class="f" for="manualMin">分钟数</label>
-      <input type="number" id="manualMin" min="1" max="600" placeholder="例如 30" inputmode="numeric">
-      <div class="form-actions"><button class="btn soft" type="button" id="manualAdd">补记到今天</button></div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-plus"/></svg>给孩子加任务</h2>
-      <label class="f" for="ctName">任务名称</label>
-      <input type="text" id="ctName" maxlength="40" placeholder="例如：背 10 个英语单词">
-      <div class="grid2">
-        <div><label class="f" for="ctMin">奖励分钟</label><input type="number" id="ctMin" min="1" max="120" value="10" inputmode="numeric"></div>
-        <div><label class="f" for="ctStars">奖励星星</label><input type="number" id="ctStars" min="0" max="99" value="2" inputmode="numeric"></div>
-      </div>
-      <div class="form-actions"><button class="btn" type="button" id="ctAdd">添加任务</button></div>
-      <div id="customTaskList" style="margin-top:8px"></div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-lock"/></svg>规则设置</h2>
-      <label class="f" for="setName">孩子昵称</label>
-      <input type="text" id="setName" maxlength="12">
-      <div class="grid2">
-        <div><label class="f" for="setLimit">每日上限（分钟）</label><input type="number" id="setLimit" min="10" max="480" inputmode="numeric"></div>
-        <div><label class="f" for="setPin">家长 PIN（4 位）</label><input type="text" id="setPin" maxlength="4" inputmode="numeric"></div>
-      </div>
-      <div class="grid2">
-        <div><label class="f" for="setBanStart">禁玩开始</label><input type="time" id="setBanStart"></div>
-        <div><label class="f" for="setBanEnd">禁玩结束</label><input type="time" id="setBanEnd"></div>
-      </div>
-      <div class="form-actions"><button class="btn" type="button" id="setSave">保存设置</button></div>
-      <p class="hint" style="margin-top:12px">钱包奖励当天有效，次日最多结转 30 分钟。禁玩时段内孩子仍可提交申请，是否批准由家长决定。</p>
-    </div>
-  </section>
-
-  <!-- MINE -->
-  <section class="page" id="page-mine"><div class="card" style="margin-top:0"><h2>成长报告</h2><div id="growthReport"></div></div>
-    <div class="card" style="margin-top:0">
-      <h2><svg class="ic"><use href="#i-phone"/></svg>本机设备检测</h2>
-      <p class="hint">打开页面自动检测，不用登录、不用授权。</p>
-      <div id="deviceInfo"></div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-clock"/></svg>使用时长记录</h2>
-      <p class="hint">每次玩手机 / 平板的实际时长都会记在这里，按设备分开统计。</p>
-      <div id="usageSummary"></div>
-      <div id="usageList" style="margin-top:6px"></div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-pen"/></svg>测试反馈</h2>
-      <p class="hint">哪里不好用、孩子喜不喜欢，写下来点「复制反馈」发回给我们就行。</p>
-      <textarea id="feedback" maxlength="500" placeholder="例如：打卡很方便，希望任务再多一点…"></textarea>
-      <div class="form-actions">
-        <button class="btn soft" type="button" id="feedbackSave">保存</button>
-        <button class="btn" type="button" id="feedbackCopy">复制反馈</button>
-      </div>
-    </div>
-    <div class="card">
-      <h2><svg class="ic"><use href="#i-wallet"/></svg>数据与离线版</h2>
-      <p class="hint">数据只存在这台设备的浏览器里，不上传、不注册。换手机前先导出数据备份。</p>
-      <div class="grid2">
-        <button class="btn soft" type="button" id="exportHtml">下载离线版 HTML</button>
-        <button class="btn soft" type="button" id="exportData">导出数据</button>
-        <button class="btn soft" type="button" id="importDataBtn">导入数据</button>
-        <button class="btn danger" type="button" id="resetData">清空重来</button>
-      </div>
-      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
-      <p class="hint" style="margin-top:12px">离线版是一个单独的 HTML 文件，下载后不用网络、不用登录也能打开使用，移动 / 联通 / 电信网络均可打开本页。</p>
-    </div>
-    <p class="foot">成长时间银行 · 免登录测试版<br>完成任务赚时间 · 先成长，后娱乐</p>
-  </section>
+<div id="timerFull" role="dialog" aria-modal="true" aria-label="游玩倒计时">
+<div style="font-size:17px;font-weight:700;opacity:.92" id="timerTitle">正在玩</div>
+<div class="big" id="timerBig">00:00</div>
+<div id="timerSub" style="opacity:.9"></div>
+<div class="bar"><i id="timerBar" style="width:100%"></i></div>
+<div id="timerWarn"></div>
+<div class="form-actions" style="width:min(440px,92vw);margin-top:26px">
+<button class="btn soft" type="button" id="timerHide" style="background:rgba(255,255,255,.18);color:#fff;border:0">收起继续玩</button>
+<button class="btn acc" type="button" id="timerEnd">结束，退回剩余</button>
+</div>
+<p style="opacity:.85;font-size:13px;line-height:1.7">剩 5 分钟和 1 分钟会提醒你。<br>提前结束，没玩完的分钟退回钱包。</p>
 </div>
 
-<nav class="tabs" aria-label="主导航"><div class="in" id="tabBar">
-  <button type="button" data-tab="home" class="on"><svg class="ic"><use href="#i-home"/></svg>首页</button>
-  <button type="button" data-tab="tasks"><svg class="ic"><use href="#i-task"/></svg>任务</button>
-  <button type="button" data-tab="wishes"><svg class="ic"><use href="#i-gift"/></svg>愿望</button>
-  <button type="button" data-tab="parent" id="tabParent" style="display:none"><svg class="ic"><use href="#i-check"/></svg>家长<span class="dot" id="pendingDot" style="display:none">0</span></button>
-  <button type="button" data-tab="mine"><svg class="ic"><use href="#i-user"/></svg>我的</button>
-</div></nav>
-
-<!-- play request sheet -->
-<div class="overlay" id="playOverlay" role="dialog" aria-modal="true" aria-labelledby="playTitle">
-  <div class="sheet">
-    <h2 id="playTitle">我要玩手机</h2>
-    <p class="hint" id="playHint"></p>
-    <label class="f">用哪个设备</label>
-    <div class="chips" id="playDevice">
-      <button type="button" class="chip on" data-v="手机">手机</button>
-      <button type="button" class="chip" data-v="平板">平板</button>
-      <button type="button" class="chip" data-v="电脑">电脑</button>
-    </div>
-    <label class="f">玩多久</label>
-    <div class="chips" id="playMin">
-      <button type="button" class="chip" data-v="10">10 分钟</button>
-      <button type="button" class="chip on" data-v="15">15 分钟</button>
-      <button type="button" class="chip" data-v="20">20 分钟</button>
-      <button type="button" class="chip" data-v="30">30 分钟</button>
-    </div>
-    <label class="f">想玩什么</label>
-    <div class="chips" id="playPurpose">
-      <button type="button" class="chip on" data-v="小游戏">小游戏</button>
-      <button type="button" class="chip" data-v="看动画">看动画</button>
-      <button type="button" class="chip" data-v="听故事">听故事</button>
-      <button type="button" class="chip" data-v="学习App">学习 App</button>
-      <button type="button" class="chip" data-v="和家人视频">和家人视频</button>
-    </div>
-    <div class="form-actions">
-      <button class="btn soft" type="button" data-close="playOverlay">先不玩了</button>
-      <button class="btn coral" type="button" id="playSubmit">提交申请</button>
-    </div>
-  </div>
-</div>
-
-<!-- timer sheet -->
-<div class="overlay" id="timerOverlay" role="dialog" aria-modal="true" aria-labelledby="timerTitle">
-  <div class="sheet">
-    <h2 id="timerTitle" style="text-align:center">正在玩</h2>
-    <div class="timer-big" id="timerBig">00:00</div>
-    <p class="timer-sub" id="timerSub"></p>
-    <div class="bar" style="margin:16px 0 4px"><i id="timerBar" style="width:100%"></i></div>
-    <p class="hint" style="text-align:center;margin-top:10px">时间到会自动提醒护眼休息。提前结束，剩下的分钟退回钱包。</p>
-    <div class="form-actions">
-      <button class="btn soft" type="button" id="timerHide">收起，继续玩</button>
-      <button class="btn coral" type="button" id="timerEnd">结束，退回剩余</button>
-    </div>
-  </div>
-</div>
-
-<!-- eye sheet -->
-<div class="overlay" id="eyeOverlay" role="dialog" aria-modal="true" aria-labelledby="eyeTitle">
-  <div class="sheet">
-    <h2 id="eyeTitle">护眼小站</h2>
-    <p class="hint">看屏幕 20 分钟，望向 6 米外 20 秒。跟着倒计时一起做：</p>
-    <div class="timer-big" id="eyeBig">20</div>
-    <p class="timer-sub">秒 · 眨眨眼，看看远处</p>
-    <div class="form-actions">
-      <button class="btn soft" type="button" data-close="eyeOverlay">关闭</button>
-      <button class="btn" type="button" id="eyeStart">开始 20 秒</button>
-    </div>
-  </div>
-</div>
-
-<!-- PIN sheet -->
-<div class="overlay" id="pinOverlay" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
-  <div class="sheet">
-    <h2 id="pinTitle" style="text-align:center">家长验证</h2>
-    <p class="hint" style="text-align:center">输入 4 位家长 PIN 进入家长端<br>测试版默认 PIN：<b>1234</b>（可在家长端修改）</p>
-    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
-    <div class="pin-pad" id="pinPad">
-      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
-      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
-      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-      <button type="button" data-k="cancel" style="font-size:15px">取消</button>
-      <button type="button" data-k="0">0</button>
-      <button type="button" data-k="del" style="font-size:16px">删除</button>
-    </div>
-  </div>
-</div>
-
+<div class="overlay" id="sheetOverlay" role="dialog" aria-modal="true"><div class="sheet" id="sheetBox"></div></div>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
-(function(){
 "use strict";
 var LS_KEY="growth-time-bank-test-v1";
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function todayStr(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pad(n){return String(n).padStart(2,"0");}
+function dstr(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function tstr(d){d=d||new Date();return pad(d.getHours())+":"+pad(d.getMinutes());}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function fmtDur(sec){sec=Math.max(0,Math.round(sec));var m=Math.floor(sec/60),s=sec%60;
-  if(m>=60)return Math.floor(m/60)+" 小时 "+(m%60)+" 分钟";
-  if(m>0)return m+" 分钟"+(s?" "+s+" 秒":"");return s+" 秒";}
-function fmtClock(sec){sec=Math.max(0,Math.ceil(sec));return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");}
+ if(m>=60)return Math.floor(m/60)+" 小时 "+(m%60)+" 分钟";if(m>0)return m+" 分钟"+(s?" "+s+" 秒":"");return s+" 秒";}
+function fmtClock(sec){sec=Math.max(0,Math.ceil(sec));return pad(Math.floor(sec/60))+":"+pad(sec%60);}
+function icon(n,cls){return '<svg class="ic '+(cls||"")+'"><use href="#'+n+'"/></svg>';}
+function weekKey(d){d=d||new Date();var day=(d.getDay()+6)%7;var mon=new Date(d);mon.setDate(d.getDate()-day);return dstr(mon);}
 
+/* ===== catalogs ===== */
+var AGE_INFO={
+ "6-8":{label:"6—8 岁 · 小芽档",hello:"小小探险家",tone:"大字大按钮，任务短一点，夸奖多一点。"},
+ "9-11":{label:"9—11 岁 · 小树档",hello:"成长小队长",tone:"自己管时间，挑战和地图一起解锁。"},
+ "12-14":{label:"12—14 岁 · 青年档",hello:"时间管理者",tone:"更自主的规则，用数据复盘自己的节奏。"}
+};
+var INTERESTS=["阅读","运动","绘画","音乐","编程","科学","手工","棋类","舞蹈","足球","天文","动物"];
+var RECO={boy:"男孩常选：运动、编程、科学、天文（仅作推荐参考）",girl:"女孩常选：阅读、绘画、音乐、手工（仅作推荐参考）"};
+/* cat: study 学习20 / house 家务10每日最多2次 / sport 运动15 / duty 基础责任只给星星 */
+var CAT={study:{name:"学习",min:20},house:{name:"家务",min:10},sport:{name:"运动",min:15},duty:{name:"基础责任",min:0}};
+function T(id,name,sub,cat,stars,iconCh,interest){return{id:id,name:name,sub:sub,cat:cat,min:CAT[cat].min,stars:stars,ch:iconCh,interest:interest||""};}
 var TASK_BANK={
- "6-8":[
-  {id:"a1",name:"自己刷牙洗脸",sub:"不用提醒，自己完成",min:5,stars:1,icon:"i-sprout"},
-  {id:"a2",name:"整理玩具和书包",sub:"玩具回家，书包放好",min:8,stars:2,icon:"i-home2"},
-  {id:"a3",name:"读绘本 10 分钟",sub:"大声读给家人听",min:10,stars:2,icon:"i-book"},
-  {id:"a4",name:"跳绳 / 拍球 5 分钟",sub:"动一动，身体棒",min:8,stars:2,icon:"i-run"},
-  {id:"a5",name:"帮家人摆碗筷",sub:"吃饭前的小帮手",min:5,stars:1,icon:"i-heart"},
-  {id:"a6",name:"画一幅画",sub:"画完讲讲画了什么",min:10,stars:3,icon:"i-bulb"}],
- "9-11":[
-  {id:"b1",name:"完成今日作业",sub:"先作业，后娱乐",min:15,stars:3,icon:"i-book"},
-  {id:"b2",name:"阅读 20 分钟",sub:"课外书、漫画都可以",min:12,stars:3,icon:"i-book"},
-  {id:"b3",name:"运动 15 分钟",sub:"跑步、跳绳、球类任选",min:12,stars:3,icon:"i-run"},
-  {id:"b4",name:"整理房间和书桌",sub:"桌面只留正在用的东西",min:8,stars:2,icon:"i-home2"},
-  {id:"b5",name:"练字 / 口算 10 分钟",sub:"专注完成一页",min:10,stars:2,icon:"i-pen"},
-  {id:"b6",name:"帮做一件家务",sub:"洗碗、拖地、倒垃圾任选",min:10,stars:2,icon:"i-heart"}],
- "12-14":[
-  {id:"c1",name:"完成作业并自查",sub:"自己检查一遍再打卡",min:15,stars:3,icon:"i-book"},
-  {id:"c2",name:"深度阅读 30 分钟",sub:"读完写一句感受",min:15,stars:4,icon:"i-book"},
-  {id:"c3",name:"运动 20 分钟",sub:"有氧或力量训练",min:15,stars:3,icon:"i-run"},
-  {id:"c4",name:"预习 / 复习一科",sub:"提前看明天的内容",min:12,stars:3,icon:"i-bulb"},
-  {id:"c5",name:"承担一项家务",sub:"做饭帮忙、洗衣、打扫",min:12,stars:3,icon:"i-home2"},
-  {id:"c6",name:"兴趣练习 20 分钟",sub:"乐器、编程、绘画任选",min:12,stars:3,icon:"i-music"}]
+"6-8":[
+ T("a1","读绘本 15 分钟","大声读给家人听，读完讲一讲","study",3,"读","阅读"),
+ T("a2","认字 / 拼音练习","完成一页，读给家长听","study",3,"字","阅读"),
+ T("a3","整理玩具和书包","玩具回家，书包放门口","house",2,"整"),
+ T("a4","帮家人摆碗筷","吃饭前的小帮手","house",2,"碗"),
+ T("a5","跳绳 / 拍球 10 分钟","动一动，身体棒棒","sport",3,"跳","运动"),
+ T("a6","户外跑跳 15 分钟","在小区里跑一跑","sport",3,"跑","运动"),
+ T("a7","自己刷牙洗脸","不用提醒，自己完成","duty",2,"牙"),
+ T("a8","自己穿衣叠被子","起床后自己整理好","duty",2,"被"),
+ T("a9","画一幅画","画完讲讲画了什么","study",3,"画","绘画")],
+"9-11":[
+ T("b1","完成今日作业","先作业，后娱乐，自己检查","study",4,"作"),
+ T("b2","阅读 25 分钟","课外书、漫画都可以","study",4,"读","阅读"),
+ T("b3","口算 / 单词挑战","专注完成一页并订正","study",3,"算","科学"),
+ T("b4","整理房间和书桌","桌面只留正在用的东西","house",2,"整"),
+ T("b5","洗碗 / 倒垃圾","选一件家务认真做完","house",2,"碗"),
+ T("b6","运动 20 分钟","跑步、跳绳、球类任选","sport",4,"跑","运动"),
+ T("b7","球类练习 20 分钟","和家人或小伙伴一起","sport",4,"球","足球"),
+ T("b8","按时起床整理床铺","闹钟响了自己起来","duty",2,"床"),
+ T("b9","睡前收拾书包","课本作业都装好","duty",2,"包"),
+ T("b10","兴趣练习 20 分钟","乐器、编程、绘画任选","study",4,"趣","编程")],
+"12-14":[
+ T("c1","完成作业并自查订正","自己检查一遍再提交","study",5,"作"),
+ T("c2","深度阅读 35 分钟","读完写一句感受","study",5,"读","阅读"),
+ T("c3","预习 / 复习一科","提前看明天的内容并做笔记","study",4,"预","科学"),
+ T("c4","承担一项家务","做饭帮忙、洗衣、打扫","house",3,"家"),
+ T("c5","整理自己的空间","书桌衣柜分类归位","house",3,"整"),
+ T("c6","运动 30 分钟","有氧或力量训练，注意热身","sport",5,"跑","运动"),
+ T("c7","户外活动 30 分钟","骑行、跑步、球类任选","sport",5,"骑","运动"),
+ T("c8","按计划作息","按约定时间起床睡觉","duty",3,"息"),
+ T("c9","管理自己物品","校服、器材提前备好","duty",3,"管"),
+ T("c10","项目练习 30 分钟","编程、乐器、绘画做一个小作品","study",5,"项","编程")]
 };
 var TOGETHER=[
- {id:"t1",name:"亲子共读 15 分钟",sub:"轮流读，聊聊故事",min:12,stars:3,icon:"i-book"},
- {id:"t2",name:"一起散步 / 骑行",sub:"出门走走，不带手机",min:15,stars:3,icon:"i-run"},
- {id:"t3",name:"一起做一道菜",sub:"孩子负责一个步骤",min:15,stars:4,icon:"i-heart"}];
+ {id:"tg1",name:"亲子共读",sub:"轮流读，聊聊故事里的人物",min:15,stars:4,ch:"读"},
+ {id:"tg2",name:"一起做饭",sub:"孩子负责洗菜、搅拌或摆盘一个步骤",min:15,stars:5,ch:"饭"},
+ {id:"tg3",name:"户外散步",sub:"出门走走，不带手机聊聊天",min:15,stars:4,ch:"走"},
+ {id:"tg4",name:"亲子桌游",sub:"下棋、纸牌或桌游来一局",min:12,stars:4,ch:"棋"},
+ {id:"tg5",name:"一起手工",sub:"折纸、拼搭、画画做个小作品",min:12,stars:4,ch:"手"},
+ {id:"tg6",name:"一起整理房间",sub:"分工合作，整理完拍照留念（可选）",min:12,stars:4,ch:"整"},
+ {id:"tg7",name:"睡前聊天",sub:"聊聊今天最开心的事和明天的计划",min:10,stars:3,ch:"聊"}];
+var LIBRARY=[
+ {id:"lib1",name:"学习习惯包",desc:"作业、阅读、预习三件套",tasks:[["完成作业并检查",20,4],["阅读 25 分钟",20,4],["预习明天一科",20,3]]},
+ {id:"lib2",name:"家务小帮手包",desc:"每天最多计奖 2 次的家务",tasks:[["整理书桌",10,2],["洗碗擦桌子",10,2],["倒垃圾换垃圾袋",10,2]]},
+ {id:"lib3",name:"运动健康包",desc:"每天动一动，睡得香",tasks:[["跳绳 10 分钟",15,3],["户外跑步 20 分钟",15,4],["拉伸放松 10 分钟",15,2]]},
+ {id:"lib4",name:"自理责任包",desc:"基础责任只给星星，养成习惯",tasks:[["自己起床叠被子",0,2],["睡前收拾书包",0,2],["自己洗漱不用催",0,2]]},
+ {id:"lib5",name:"兴趣探索包",desc:"按孩子兴趣自选方向",tasks:[["绘画创作 20 分钟",20,4],["编程小作品",20,4],["科学小实验记录",20,4],["乐器练习 20 分钟",20,4]]}];
+var GAMES=[
+ {id:"g-memory",age:"6-8",name:"记忆配对",desc:"翻开卡片，找到一样的图案",engine:"memory",stars:3},
+ {id:"g-spot",age:"6-8",name:"找不同",desc:"在一堆图案里找出不一样的那个",engine:"spot",stars:3},
+ {id:"g-puzzle",age:"6-8",name:"数字拼图",desc:"滑动方块，把 1—8 排整齐",engine:"puzzle",stars:4},
+ {id:"g-word",age:"6-8",name:"看图识字",desc:"看图案，选出正确的字词",engine:"quiz",bank:"word",stars:3},
+ {id:"g-maze",age:"9-11",name:"逻辑迷宫",desc:"规划路线，走到终点旗子处",engine:"maze",stars:4},
+ {id:"g-math",age:"9-11",name:"数学挑战",desc:"5 道题，算得又快又准",engine:"quiz",bank:"math",stars:4},
+ {id:"g-science",age:"9-11",name:"科学问答",desc:"生活里的科学小知识",engine:"quiz",bank:"science",stars:4},
+ {id:"g-code",age:"9-11",name:"编程积木排序",desc:"把做事的步骤排成正确顺序",engine:"sort",stars:4},
+ {id:"g-nim",age:"12-14",name:"策略解谜 · 取石子",desc:"和电脑轮流取石子，拿到最后一颗获胜",engine:"nim",stars:5},
+ {id:"g-matrix",age:"12-14",name:"记忆矩阵",desc:"记住亮起的格子，再点出来",engine:"matrix",stars:5},
+ {id:"g-react",age:"12-14",name:"专注反应",desc:"等变绿立刻点，测反应速度",engine:"react",stars:4},
+ {id:"g-know",age:"12-14",name:"知识挑战",desc:"地理历史科学综合题",engine:"quiz",bank:"know",stars:5}];
+var QUIZ={
+ word:[["🍎",["苹果","香蕉","西瓜"],"苹果"],["🐶",["小猫","小狗","小鸟"],"小狗"],["🌙",["太阳","月亮","星星"],"月亮"],["🚗",["飞机","轮船","汽车"],"汽车"],["🌸",["花朵","大树","小草"],"花朵"]],
+ science:[["水加热会变成什么？",["冰","水蒸气","雪"],"水蒸气"],["植物靠什么进行光合作用？",["月光","阳光","灯光"],"阳光"],["地球绕着什么转？",["月亮","太阳","火星"],"太阳"],["磁铁能吸住哪种东西？",["木头","铁钉","塑料"],"铁钉"],["我们呼吸时吸入的主要气体是？",["氧气","氢气","氮气泡"],"氧气"]],
+ know:[["中国最长的河流是？",["黄河","长江","珠江"],"长江"],["水的化学式是？",["CO2","H2O","O2"],"H2O"],["一年有多少个节气？",["12","24","36"],"24"],["光在真空中的速度约每秒？",["30万公里","3万公里","300公里"],"30万公里"],["三角形内角和是？",["90度","180度","360度"],"180度"]]
+};
+var BADGES=[
+ {id:"first",name:"第一次打卡",desc:"完成第 1 个真实任务",ch:"始"},
+ {id:"ten",name:"任务小达人",desc:"累计完成 10 个任务",ch:"十"},
+ {id:"fifty",name:"坚持之星",desc:"累计完成 50 个任务",ch:"恒"},
+ {id:"streak3",name:"连续 3 天",desc:"连续打卡 3 天",ch:"连"},
+ {id:"streak7",name:"连续 7 天",desc:"连续打卡一周",ch:"周"},
+ {id:"together",name:"亲子徽章",desc:"完成 1 次家长陪同任务",ch:"亲"},
+ {id:"together3",name:"亲子周目标",desc:"一周陪同满 3 次",ch:"家"},
+ {id:"game",name:"闯关高手",desc:"通关 1 个学习小游戏",ch:"闯"},
+ {id:"saver",name:"时间小管家",desc:"钱包攒到 100 分钟",ch:"管"},
+ {id:"wish",name:"愿望实现家",desc:"兑换 1 个愿望",ch:"愿"},
+ {id:"early",name:"主动结束",desc:"玩手机提前结束退回时间",ch:"退"},
+ {id:"star100",name:"星星收藏家",desc:"累计获得 100 颗星星",ch:"星"}];
+var THEMES=[
+ {id:"",name:"成长绿",desc:"默认主题",cost:0,css:"linear-gradient(140deg,#063f31,#0c7a5c)"},
+ {id:"ocean",name:"海洋蓝",desc:"清凉的海边感觉",cost:30,css:"linear-gradient(140deg,#074a63,#0e7fa8)"},
+ {id:"grape",name:"葡萄紫",desc:"梦幻紫色系",cost:50,css:"linear-gradient(140deg,#46317f,#7a5fd0)"},
+ {id:"sunset",name:"落日橙",desc:"温暖的傍晚色",cost:80,css:"linear-gradient(140deg,#7d3a12,#d96c2c)"}];
+var LOTTERY=[
+ {name:"家长夸夸卡一张",type:"praise"},{name:"今晚自己选一道菜",type:"fun"},
+ {name:"多读一本喜欢的绘本",type:"fun"},{name:"星星 +5",type:"stars"},
+ {name:"主题碎片（攒主题用）",type:"theme"},{name:"和家长下棋一局",type:"fun"}];
+var CHALLENGES=["帮家人做一件小事","读 10 页书并讲给家人听","运动到微微出汗","整理一个抽屉","学一个新词并造句","画一幅今天的心情","背一首短诗","做 20 个开合跳","给家人倒杯水","观察一种植物并记录"];
+var PRAISES=["你今天特别自律，妈妈/爸爸为你骄傲！","任务完成得又快又好，继续保持！","你主动结束玩手机，真的长大了。","和你一起做事特别开心。","你的坚持我们都看在眼里。"];
+var REJECT_REASONS=["还没真正完成","需要再认真一点","照片/说明看不清","今天已经计过奖了","先休息，明天再来"];
 
-function defaultState(){
- return {v:1,name:"小宇",age:"9-11",balance:45,stars:12,pin:"1234",
-  limit:120,banStart:"21:30",banEnd:"07:00",
-  date:todayStr(),earnedToday:0,usedToday:0,tasksDoneToday:0,
-  taskState:{},customTasks:[],pending:[],playReq:null,session:null,
-  wishes:[
-   {id:uid(),name:"周末去公园放风筝",stars:30,note:"和爸爸一起"},
-   {id:uid(),name:"选一本喜欢的漫画书",stars:50,note:""},
-   {id:uid(),name:"全家一起看一场电影",stars:80,note:"孩子选片"}],
-  usage:[],feedback:"",opens:0,pageSecToday:0,pageDate:todayStr()};
-}
+/* ===== state ===== */
+function defaultState(){return{v:2,name:"小宇",age:"9-11",viewAge:"9-11",interests:["阅读","运动"],
+ balance:45,stars:12,totalStars:12,pin:"1234",limit:120,singleLimit:60,banStart:"21:30",banEnd:"07:00",
+ autoSmallMin:10,autoSmall:true,spotCheck:true,gamesOn:true,gameDailyCap:3,togetherOn:true,
+ date:dstr(),earnedToday:0,usedToday:0,tasksDoneToday:0,houseToday:0,banAttempts:0,
+ taskState:{},customTasks:[],libraryApplied:[],pending:[],spotList:[],playReq:null,session:null,
+ wishes:[{id:uid(),name:"周末去公园放风筝",stars:30,note:"和爸爸一起",status:"shelf",by:"child"},
+         {id:uid(),name:"选一本喜欢的漫画书",stars:50,note:"",status:"shelf",by:"child"},
+         {id:uid(),name:"全家一起看一场电影",stars:80,note:"孩子选片",status:"shelf",by:"parent"}],
+ ledger:[{id:uid(),date:dstr(),time:tstr(),kind:"初始余额",min:45,stars:12,note:"测试版初始钱包"}],
+ usage:[],taskLog:[],anomalies:[],feedback:"",opens:0,fgSec:0,bgSec:0,lastActive:"",
+ streak:{last:"",count:0},totalTasks:0,badges:[],praiseCards:[],theme:"",unlockedThemes:[""],themeShards:0,
+ games:{date:dstr(),plays:0,wins:0},together:{week:weekKey(),count:0,earnedMin:0,invite:null},
+ challenge:{date:"",options:[],chosen:"",done:false},family:{goal:10},
+ lotteryLog:[],manualOther:[]};}
 var S;
-try{var raw=localStorage.getItem(LS_KEY);S=raw?JSON.parse(raw):defaultState();
- if(!S||S.v!==1)S=defaultState();}catch(e){S=defaultState();}
-var parentMode=false,currentTab="home",editingWish=null;
-
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
-function rolloverDay(){
- var t=todayStr();
- if(S.pageDate!==t){S.pageDate=t;S.pageSecToday=0;}
+try{var raw=localStorage.getItem(LS_KEY);var parsed=raw?JSON.parse(raw):null;
+ if(parsed&&parsed.v===2){S=Object.assign(defaultState(),parsed);}
+ else if(parsed&&parsed.v===1){S=defaultState();
+   ["name","age","balance","stars","pin","limit","banStart","banEnd","customTasks","feedback","opens"].forEach(function(k){if(parsed[k]!=null)S[k]=parsed[k];});
+   S.viewAge=S.age;S.totalStars=S.stars;
+   if(parsed.wishes&&parsed.wishes.length)S.wishes=parsed.wishes.map(function(w){return{id:w.id||uid(),name:w.name,stars:w.stars,note:w.note||"",status:"shelf",by:"child"};});
+   if(parsed.usage)S.usage=parsed.usage;
+   S.ledger=[{id:uid(),date:dstr(),time:tstr(),kind:"数据迁移",min:S.balance,stars:S.stars,note:"从旧测试版迁移余额"}];
+ }else S=defaultState();
+}catch(e){S=defaultState();}
+var parentMode=false,tab="home",editingWish=null,editingCustom=null,sheetState={},gameState=null,pinBuf="",pinNext=null;
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){toast("本机存储空间不足，照片可能过大");}}
+function rollover(){
+ var t=dstr();
+ if(S.games.date!==t)S.games={date:t,plays:0,wins:S.games.wins||0};
+ if(S.together.week!==weekKey())S.together={week:weekKey(),count:0,earnedMin:0,invite:null};
  if(S.date!==t){
-   S.balance=Math.min(S.balance,30); /* 次日最多结转30分钟 */
-   S.date=t;S.earnedToday=0;S.usedToday=0;S.tasksDoneToday=0;S.taskState={};
-   S.pending=S.pending.filter(function(p){return p.kind!=="task";});
+   var carry=Math.min(S.balance,30);
+   if(S.balance>carry)addLedger("次日结转上限",-(S.balance-carry),0,"奖励当天有效，次日最多结转 30 分钟");
+   S.balance=carry;S.date=t;S.earnedToday=0;S.usedToday=0;S.tasksDoneToday=0;S.houseToday=0;S.banAttempts=0;
+   S.taskState={};S.pending=S.pending.filter(function(p){return p.kind!=="task";});
  }
 }
-rolloverDay();S.opens=(S.opens||0)+1;save();
+function addLedger(kind,min,stars,note){S.ledger.unshift({id:uid(),date:dstr(),time:tstr(),kind:kind,min:min||0,stars:stars||0,note:note||""});
+ if(S.ledger.length>300)S.ledger.length=300;}
+function anomaly(text){S.anomalies.unshift({id:uid(),date:dstr(),time:tstr(),text:text});if(S.anomalies.length>50)S.anomalies.length=50;}
+rollover();S.opens=(S.opens||0)+1;S.lastActive=dstr()+" "+tstr();save();
 
-/* ---------- device detection ---------- */
-function detectDevice(){
- var ua=navigator.userAgent||"",touch=navigator.maxTouchPoints||0;
- var sw=screen.width||innerWidth,sh=screen.height||innerHeight;
- var minSide=Math.min(sw,sh),type,os="未知系统";
- var isIPad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch>1);
- var isIPhone=/iPhone|iPod/.test(ua);
- var isAndroid=/Android/i.test(ua);
- if(isIPad)type="平板";else if(isIPhone)type="手机";
- else if(isAndroid)type=/Mobile/i.test(ua)?"手机":"平板";
- else if(touch>0&&minSide>=600&&minSide<=1100)type="平板";
- else if(touch>0&&minSide<600)type="手机";
- else type="电脑";
- if(isIPhone||isIPad)os="iOS";else if(isAndroid)os="Android";
- else if(/Windows/.test(ua))os="Windows";else if(/Macintosh|Mac OS/.test(ua))os="macOS";
- else if(/Linux/.test(ua))os="Linux";else if(/HarmonyOS|OpenHarmony/i.test(ua))os="鸿蒙";
- var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
- var net="浏览器未提供";
- if(conn){var parts=[];if(conn.effectiveType)parts.push(conn.effectiveType.toUpperCase());
-   if(conn.downlink)parts.push("约 "+conn.downlink+" Mbps");
-   if(conn.type)parts.push(conn.type==="cellular"?"移动数据":conn.type==="wifi"?"Wi-Fi":conn.type);
-   if(parts.length)net=parts.join(" · ");}
- return {type:type,os:os,screen:sw+" × "+sh,viewport:innerWidth+" × "+innerHeight,
-  dpr:(window.devicePixelRatio||1),touch:touch,net:net,
-  online:navigator.onLine?"在线":"离线（仍可使用）"};
-}
+/* device */
+function detectDevice(){var ua=navigator.userAgent||"",touch=navigator.maxTouchPoints||0;
+ var sw=screen.width||innerWidth,sh=screen.height||innerHeight,minSide=Math.min(sw,sh),type,os="未知系统";
+ var isIPad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch>1),isIPhone=/iPhone|iPod/.test(ua),isAndroid=/Android/i.test(ua);
+ if(isIPad)type="平板";else if(isIPhone)type="手机";else if(isAndroid)type=/Mobile/i.test(ua)?"手机":"平板";
+ else if(touch>0&&minSide>=600&&minSide<=1100)type="平板";else if(touch>0&&minSide<600)type="手机";else type="电脑";
+ if(isIPhone||isIPad)os="iOS";else if(isAndroid)os="Android";else if(/Windows/.test(ua))os="Windows";
+ else if(/Macintosh|Mac OS/.test(ua))os="macOS";else if(/HarmonyOS|OpenHarmony/i.test(ua))os="鸿蒙";else if(/Linux/.test(ua))os="Linux";
+ var conn=navigator.connection||{};var net="浏览器未提供";
+ if(conn.effectiveType||conn.downlink){net=[conn.effectiveType?String(conn.effectiveType).toUpperCase():"",conn.downlink?"约 "+conn.downlink+" Mbps":""].filter(Boolean).join(" · ");}
+ return{type:type,os:os,screen:sw+" × "+sh,viewport:innerWidth+" × "+innerHeight,dpr:window.devicePixelRatio||1,touch:touch,net:net,online:navigator.onLine?"在线":"离线（仍可使用）"};}
 var DEV=detectDevice();
-
-/* ---------- helpers ---------- */
-function allTasks(){return TASK_BANK[S.age].concat(S.customTasks).concat(TOGETHER);}
-function findTask(id){var a=allTasks();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
-function inBan(){
- var now=new Date(),cur=now.getHours()*60+now.getMinutes();
- function p(t){var x=String(t).split(":");return (+x[0])*60+(+x[1]||0);}
- var a=p(S.banStart),b=p(S.banEnd);
- return a<=b?(cur>=a&&cur<b):(cur>=a||cur<b);
-}
-function remainingToday(){return Math.max(0,Math.min(S.balance,S.limit-S.usedToday));}
-function pendingCount(){return S.pending.length+((S.playReq&&S.playReq.status==="pending")?1:0);}
-function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
- clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
-function icon(n,cls){return '<svg class="ic '+(cls||"")+'"><use href="#'+n+'"/></svg>';}
 function deviceIcon(d){return d==="平板"?"i-tablet":d==="电脑"?"i-pc":"i-phone";}
-function usageByDevice(scope){
- var out={"手机":0,"平板":0,"电脑":0},t=todayStr();
- S.usage.forEach(function(u){if(scope==="today"&&u.date!==t)return;
-   if(out[u.device]!=null)out[u.device]+=u.actualMin;});
- return out;
-}
 
-/* ---------- render ---------- */
-function taskRow(t){
- var st=S.taskState[t.id]||"todo",btn;
- if(st==="done")btn='<span class="pill ok">'+icon("i-check")+'已到账</span>';
- else if(st==="pending")btn='<span class="pill wait">等家长确认</span>';
- else btn='<button type="button" class="btn small" data-checkin="'+t.id+'">打卡</button>';
- return '<div class="task"><div class="tic">'+icon(t.icon||"i-task")+'</div>'+
-  '<div class="grow"><div class="name">'+esc(t.name)+'</div><div class="sub">'+esc(t.sub||"")+'</div></div>'+
-  '<div style="text-align:right"><div class="reward">+'+t.min+' 分钟 <span class="star">★'+t.stars+'</span></div>'+
-  '<div style="margin-top:6px">'+btn+'</div></div></div>';
-}
-function wishRow(w,compact){
- var can=S.stars>=w.stars;
- var acts=compact?"":('<div style="display:flex;gap:8px;margin-top:9px">'+
-  '<button type="button" class="btn small soft" data-wish-edit="'+w.id+'">'+icon("i-pen")+'编辑</button>'+
-  '<button type="button" class="btn small danger" data-wish-del="'+w.id+'">'+icon("i-trash")+'删除</button></div>');
- return '<div class="wish"><div class="tic" style="width:44px;height:44px;border-radius:14px;background:var(--amber-bg);color:#c98a00;display:grid;place-items:center;flex:none">'+icon("i-gift")+'</div>'+
-  '<div class="grow"><div class="name">'+esc(w.name)+'</div><div class="sub">需要 ★'+w.stars+
-  (w.note?" · "+esc(w.note):"")+(can?' · <b style="color:var(--green)">星星够了</b>':" · 还差 ★"+(w.stars-S.stars))+'</div>'+acts+'</div>'+
-  '<button type="button" class="btn small '+(can?"":"soft")+'" data-wish-redeem="'+w.id+'" '+(can?"":"disabled")+'>兑换</button></div>';
+/* helpers */
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2800);}
+function inBan(){var now=new Date(),cur=now.getHours()*60+now.getMinutes();
+ function p(x){var a=String(x).split(":");return(+a[0])*60+(+a[1]||0);}
+ var a=p(S.banStart),b=p(S.banEnd);return a<=b?(cur>=a&&cur<b):(cur>=a||cur<b);}
+function remainingToday(){return Math.max(0,Math.min(S.balance,S.limit-S.usedToday));}
+function ageTasks(age){return TASK_BANK[age].concat(S.customTasks);}
+function findTask(id){var all=TASK_BANK["6-8"].concat(TASK_BANK["9-11"],TASK_BANK["12-14"],S.customTasks);
+ for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
+function pendingCount(){return S.pending.length+((S.playReq&&S.playReq.status==="pending")?1:0)+((S.together.invite)?1:0);}
+function awardBadge(id){if(S.badges.indexOf(id)<0){S.badges.push(id);
+ var b=BADGES.filter(function(x){return x.id===id;})[0];if(b)setTimeout(function(){toast("解锁徽章："+b.name);},350);}}
+function checkBadges(){if(S.totalTasks>=1)awardBadge("first");if(S.totalTasks>=10)awardBadge("ten");
+ if(S.totalTasks>=50)awardBadge("fifty");if(S.streak.count>=3)awardBadge("streak3");if(S.streak.count>=7)awardBadge("streak7");
+ if(S.balance>=100)awardBadge("saver");if(S.totalStars>=100)awardBadge("star100");}
+function bumpStreak(){var t=dstr();if(S.streak.last===t)return;
+ var y=new Date();y.setDate(y.getDate()-1);
+ S.streak.count=(S.streak.last===dstr(y))?S.streak.count+1:1;S.streak.last=t;}
+function grantTaskReward(name,min,stars,source){
+ S.balance+=min;S.stars+=stars;S.totalStars+=stars;S.earnedToday+=min;S.tasksDoneToday++;S.totalTasks++;
+ S.taskLog.unshift({id:uid(),date:dstr(),time:tstr(),name:name,min:min,stars:stars,source:source||"任务"});
+ addLedger(source||"任务奖励",min,stars,name);bumpStreak();checkBadges();}
+</script>
+<script>
+"use strict";
+/* ===== render shell ===== */
+var CHILD_TABS=[["home","i-home","首页"],["tasks","i-task","任务"],["games","i-game","闯关"],["wishes","i-gift","愿望"],["grow","i-sprout","成长"]];
+var PARENT_TABS=[["review","i-check","审核"],["library","i-lib","任务库"],["together","i-heart","陪同"],["report","i-chart","报告"],["settings","i-set","设置"]];
+function render(){
+ rollover();S.lastActive=dstr()+" "+tstr();
+ document.body.setAttribute("data-age",parentMode?"9-11":S.viewAge);
+ if(S.theme)document.body.setAttribute("data-theme",S.theme);else document.body.removeAttribute("data-theme");
+ document.body.classList.toggle("parent",parentMode);
+ $("helloName").textContent=parentMode?("家长端 · "+S.name+"的成长"):"你好，"+S.name+"！";
+ $("helloSub").textContent=parentMode?("钱包 "+S.balance+" 分钟 · ★"+S.stars):(AGE_INFO[S.viewAge].hello+" · "+S.viewAge+" 岁 · ★"+S.stars+" 星");
+ $("modeBtn").innerHTML=parentMode?icon("i-user")+" 孩子端":icon("i-lock")+" 家长端";
+ var tabs=parentMode?PARENT_TABS:CHILD_TABS;
+ $("tabBar").innerHTML=tabs.map(function(t){
+   var dot=(t[0]==="review"&&pendingCount())?'<span class="dot">'+pendingCount()+'</span>':"";
+   return '<button type="button" data-act="tab" data-v="'+t[0]+'" class="'+(tab===t[0]?"on":"")+'">'+icon(t[1])+t[2]+dot+'</button>';}).join("");
+ var html="";
+ if(parentMode){
+   if(tab==="review")html=pageReview();else if(tab==="library")html=pageLibrary();
+   else if(tab==="together")html=pageTogetherParent();else if(tab==="report")html=pageReport();
+   else html=pageSettings();
+ }else{
+   if(tab==="home")html=pageHome();else if(tab==="tasks")html=pageTasks();
+   else if(tab==="games")html=pageGames();else if(tab==="wishes")html=pageWishes();
+   else html=pageGrow();
+ }
+ $("app").innerHTML=html;
+ updateTimerUI();
 }
 function alertsHTML(){
  var h="";
- if(S.session){
-   h+='<div class="banner green">'+icon("i-play","fill")+'<div class="grow"><b>正在玩'+esc(S.session.device)+'</b>（'+esc(S.session.purpose)+'），还剩 <b id="alertRemain">--</b>。时间到会提醒护眼。</div>'+
-     '<button type="button" class="btn small" id="alertTimer">看计时</button></div>';
- }else if(S.playReq&&S.playReq.status==="pending"){
-   h+='<div class="banner amber">'+icon("i-clock")+'<div class="grow">已申请'+esc(S.playReq.device)+esc(S.playReq.purpose)+' <b>'+S.playReq.min+' 分钟</b>，正在等家长批准…</div>'+
-     '<button type="button" class="btn small soft" id="reqCancel">撤销</button></div>';
- }else if(S.playReq&&S.playReq.status==="approved"){
-   h+='<div class="banner green">'+icon("i-check")+'<div class="grow">家长已批准：'+esc(S.playReq.device)+esc(S.playReq.purpose)+' <b>'+S.playReq.min+' 分钟</b>，点开始就计时。</div>'+
-     '<button type="button" class="btn small coral" id="reqStart">开始玩</button></div>';
- }else if(S.playReq&&S.playReq.status==="rejected"){
-   h+='<div class="banner red">'+icon("i-clock")+'<div class="grow">这次申请家长没有批准，先完成一个任务再试试吧。</div>'+
-     '<button type="button" class="btn small soft" id="reqDismiss">知道了</button></div>';
- }
- if(inBan()&&!S.session){
-   h+='<div class="banner amber">'+icon("i-clock")+'<div class="grow">现在是禁玩时段（'+esc(S.banStart)+'—'+esc(S.banEnd)+'），好好休息，明天再玩。仍可提交申请，由家长决定。</div></div>';
- }
- var pendTasks=S.pending.filter(function(p){return p.kind==="task";}).length;
- if(pendTasks&&!parentMode){
-   h+='<div class="banner amber">'+icon("i-task")+'<div class="grow">有 <b>'+pendTasks+' 个任务</b>已打卡，等家长确认后时间进钱包。</div></div>';
- }
+ if(S.session){h+='<div class="banner green">'+icon("i-play","fill")+'<div class="grow"><b>正在玩'+esc(S.session.device)+'</b>（'+esc(S.session.purpose)+'），还剩 <b class="remainTxt">--</b>。</div><button type="button" class="btn small" data-act="showTimer">看全屏计时</button></div>';}
+ else if(S.playReq&&S.playReq.status==="pending"){h+='<div class="banner amber">'+icon("i-clock")+'<div class="grow">已申请'+esc(S.playReq.device)+esc(S.playReq.purpose)+' <b>'+S.playReq.min+' 分钟</b>，等家长批准…</div><button type="button" class="btn small soft" data-act="reqCancel">撤销申请</button></div>';}
+ else if(S.playReq&&S.playReq.status==="approved"){h+='<div class="banner green">'+icon("i-check")+'<div class="grow">家长已批准：'+esc(S.playReq.device)+esc(S.playReq.purpose)+' <b>'+S.playReq.min+' 分钟</b>。</div><button type="button" class="btn small acc" data-act="reqStart">开始玩</button></div>';}
+ else if(S.playReq&&S.playReq.status==="rejected"){h+='<div class="banner red">'+icon("i-clock")+'<div class="grow">这次申请家长没有批准'+(S.playReq.reason?"："+esc(S.playReq.reason):"")+'。先完成一个任务再试试。</div><button type="button" class="btn small soft" data-act="reqDismiss">知道了</button></div>';}
+ if(S.together.invite&&!parentMode){h+='<div class="banner amber">'+icon("i-heart")+'<div class="grow">已邀请家长一起「'+esc(S.together.invite.name)+'」，等家长确认就可以开始啦。</div></div>';}
+ if(inBan()&&!S.session){h+='<div class="banner amber">'+icon("i-clock")+'<div class="grow">现在是禁玩时段（'+esc(S.banStart)+'—'+esc(S.banEnd)+'），好好休息。申请会记录并由家长决定。</div></div>';}
+ var pt=S.pending.filter(function(p){return p.kind==="task";}).length;
+ if(pt&&!parentMode)h+='<div class="banner amber">'+icon("i-task")+'<div class="grow">有 <b>'+pt+' 个任务</b>已提交，等家长确认后到账。</div></div>';
  return h;
 }
-function render(){
- rolloverDay();
- $("helloName").textContent="你好，"+S.name+"！";
- $("helloSub").textContent=S.age+" 岁 · ★"+S.stars+" 星";
- var mb=$("modeBtn");
- mb.innerHTML=parentMode?icon("i-user")+" 回到孩子端":icon("i-lock")+" 家长端";
- mb.className="mode-btn"+(parentMode?" parent":"");
- $("tabParent").style.display=parentMode?"":"none";
- var pc=pendingCount(),dot=$("pendingDot");
- dot.style.display=pc?"grid":"none";dot.textContent=pc;
-
- $("balanceNum").textContent=S.balance;
- $("walletMeta").textContent="今天已用 "+S.usedToday+" / 上限 "+S.limit+" 分钟";
- var rem=remainingToday();
- $("ringNum").textContent=rem;
- var frac=S.limit>0?Math.max(0,Math.min(1,rem/S.limit)):0;
- $("ringArc").style.strokeDashoffset=(251.3*(1-frac)).toFixed(1);
- $("walletRule").textContent=S.banStart+"—"+S.banEnd+" 禁玩 · 奖励当天有效，次日最多结转 30 分钟 · 数据存在本机，不用登录";
- $("statEarned").textContent=S.earnedToday+" 分钟";
- $("statStars").textContent=S.stars+" 星";
- $("statTasks").textContent=S.tasksDoneToday+" 个";
- $("statUsed").textContent=S.usedToday+" 分钟";
-
- var ah=alertsHTML();
- $("homeAlerts").innerHTML=ah;
- $("parentAlerts").innerHTML=parentMode?ah:"";
-
- var ageTasks=TASK_BANK[S.age].concat(S.customTasks);
- $("homeTasks").innerHTML=ageTasks.slice(0,3).map(taskRow).join("");
- $("taskList").innerHTML=ageTasks.map(taskRow).join("");
- $("togetherList").innerHTML=TOGETHER.map(taskRow).join("");
- Array.prototype.forEach.call($("ageSeg").children,function(b){
-   b.classList.toggle("on",b.getAttribute("data-age")===S.age);});
-
- $("homeWishes").innerHTML=S.wishes.length?S.wishes.slice(0,3).map(function(w){return wishRow(w,true);}).join("")
-   :'<div class="empty">还没有愿望，去写下第一个吧。</div>';
- $("wishList").innerHTML=S.wishes.length?S.wishes.map(function(w){return wishRow(w,false);}).join("")
-   :'<div class="empty">还没有愿望，在下面写一个吧。</div>';
-
- renderPending();renderUsage();renderDevice();renderCustomTasks();
- if(document.activeElement!==$("feedback"))$("feedback").value=S.feedback||"";
- bindDynamic();
+function walletHTML(){
+ var rem=remainingToday(),frac=S.limit>0?Math.max(0,Math.min(1,rem/S.limit)):0;
+ return '<div class="wallet"><div class="row"><div><div class="label">'+icon("i-wallet")+'我的时间钱包</div>'+
+ '<div class="balance">'+S.balance+' <small>分钟</small></div>'+
+ '<div class="meta">今日还能玩 '+rem+' 分钟 · 已用 '+S.usedToday+' / 每日上限 '+S.limit+' 分钟<br>单次最多 '+S.singleLimit+' 分钟 · ★'+S.stars+' 星星</div></div>'+
+ '<div class="ring"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="9"/>'+
+ '<circle cx="48" cy="48" r="40" fill="none" stroke="#f2b23e" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="'+(251.3*(1-frac)).toFixed(1)+'"/></svg>'+
+ '<div class="num"><b>'+rem+'</b><span>今日还能玩</span></div></div></div>'+
+ '<div class="actions"><button class="btn-play" type="button" data-act="openPlay">'+icon("i-play","fill")+'我要玩手机</button>'+
+ '<button class="btn-ghost-w" type="button" data-act="openLedger">流水对账</button>'+
+ '<button class="btn-ghost-w" type="button" data-act="eye">'+icon("i-eye")+' 护眼小站</button></div>'+
+ '<div class="rule">'+esc(S.banStart)+'—'+esc(S.banEnd)+' 禁玩 · 申请按 10 分钟递进 · '+S.autoSmallMin+' 分钟以内小额自动放行 · 奖励当天有效，次日最多结转 30 分钟</div></div>';
 }
-function renderPending(){
- var items=[];
- S.pending.forEach(function(p){
-   if(p.kind==="task")items.push({id:p.id,icon:"i-task",title:"任务打卡："+p.name,
-     sub:"通过后 +"+p.min+" 分钟 · ★"+p.stars,kind:"task"});
-   else if(p.kind==="wish")items.push({id:p.id,icon:"i-gift",title:"兑换愿望："+p.name,
-     sub:"已扣 ★"+p.stars+"，请家长兑现",kind:"wish"});
- });
- if(S.playReq&&S.playReq.status==="pending"){
-   items.push({id:"__play",icon:deviceIcon(S.playReq.device),
-     title:"申请玩"+S.playReq.device+" "+S.playReq.min+" 分钟",
-     sub:S.playReq.purpose+(inBan()?" · 现在是禁玩时段":"")+" · 钱包 "+S.balance+" 分钟，今日还能玩 "+remainingToday()+" 分钟",
-     kind:"play"});
+function taskRow(t,preview){
+ var st=S.taskState[t.id],btn="";
+ if(preview)btn='<span class="pill">预览</span>';
+ else if(st==="done")btn='<span class="pill ok">'+icon("i-check")+'已到账</span>';
+ else if(st==="pending")btn='<span class="pill wait">等家长确认</span>';
+ else if(st==="claimed")btn='<button type="button" class="btn small acc" data-act="taskDetail" data-v="'+t.id+'">提交打卡</button>';
+ else btn='<button type="button" class="btn small" data-act="claim" data-v="'+t.id+'">领取任务</button>';
+ var cat=t.cat?CAT[t.cat].name:"自定义";
+ var rew=t.min>0?("+"+t.min+" 分钟 "):"只给星星 ";
+ return '<div class="rowitem"><div class="tic">'+esc(t.ch||"任")+'</div><div class="grow">'+
+ '<div class="name">'+esc(t.name)+' <span class="pill">'+cat+'</span>'+(t.interest&&S.interests.indexOf(t.interest)>=0?' <span class="pill ok">我的兴趣</span>':"")+'</div>'+
+ '<div class="sub">'+esc(t.sub||"")+(t.cat==="house"?" · 家务每天最多计奖 2 次（今日已 "+S.houseToday+" 次）":"")+'</div></div>'+
+ '<div style="text-align:right"><div class="reward">'+rew+'<span class="star">★'+t.stars+'</span></div>'+
+ '<div style="margin-top:6px;display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap">'+
+ '<button type="button" class="btn small soft" data-act="taskDetail" data-v="'+t.id+'">详情</button>'+btn+'</div></div></div>';
+}
+function wishRow(w,compact){
+ var can=S.stars>=w.stars&&w.status==="shelf";
+ var status=w.status==="shelf"?'<span class="pill ok">已上架</span>':w.status==="redeemed"?'<span class="pill">已兑换</span>':'<span class="pill wait">待家长定价上架</span>';
+ var acts=compact?"":('<div style="display:flex;gap:8px;margin-top:9px;flex-wrap:wrap">'+
+  '<button type="button" class="btn small soft" data-act="wishEdit" data-v="'+w.id+'">'+icon("i-pen")+'编辑</button>'+
+  '<button type="button" class="btn small danger" data-act="wishDel" data-v="'+w.id+'">'+icon("i-trash")+'删除</button></div>');
+ return '<div class="rowitem"><div class="tic amber">'+icon("i-gift")+'</div><div class="grow">'+
+ '<div class="name">'+esc(w.name)+' '+status+'</div><div class="sub">需要 ★'+w.stars+(w.note?" · "+esc(w.note):"")+
+ (w.status==="shelf"?(can?' · <b>星星够了</b>':" · 还差 ★"+(w.stars-S.stars)):"")+'</div>'+acts+'</div>'+
+ (w.status==="redeemed"?'<span class="pill ok">已实现</span>':'<button type="button" class="btn small'+(can?"":" soft")+'" data-act="wishRedeem" data-v="'+w.id+'" '+(can?"":"disabled")+'>兑换</button>')+'</div>';
+}
+function togetherRows(childSide,limit){
+ if(!S.togetherOn)return '<div class="empty">家长陪同模式已关闭，家长可在家长端重新打开。</div>';
+ return TOGETHER.slice(0,limit||TOGETHER.length).map(function(t){
+  var invited=S.together.invite&&S.together.invite.id===t.id;
+  var btn=childSide?(invited?'<span class="pill wait">已邀请家长</span>':'<button type="button" class="btn small" data-act="inviteTogether" data-v="'+t.id+'">邀请家长</button>')
+   :'<button type="button" class="btn small" data-act="confirmTogether" data-v="'+t.id+'">一键确认完成</button>';
+  return '<div class="rowitem"><div class="tic">'+esc(t.ch)+'</div><div class="grow"><div class="name">'+esc(t.name)+'</div>'+
+  '<div class="sub">'+esc(t.sub)+' · 不强制拍照</div></div><div style="text-align:right"><div class="reward">+'+t.min+' 分钟 <span class="star">★'+t.stars+'</span></div>'+
+  '<div style="margin-top:6px">'+btn+'</div></div></div>';}).join("");
+}
+function pageHome(){
+ var preview=S.viewAge!==S.age;
+ var tasks=ageTasks(S.viewAge).slice(0,3);
+ var praise=S.praiseCards.slice(0,2).map(function(p){return '<div class="praise-card"><b>家长夸夸卡</b><div style="margin-top:5px;line-height:1.65">'+esc(p.text)+'</div><div class="sub">'+esc(p.date)+' '+esc(p.time)+'</div></div>';}).join("");
+ return walletHTML()+alertsHTML()+
+ '<div class="card"><h2>'+icon("i-flame")+'今日成长</h2><div class="grid2" style="margin-top:10px">'+
+ '<div class="stat"><b>'+S.earnedToday+' 分钟</b><span>今天赚到的时间</span></div>'+
+ '<div class="stat"><b>★ '+S.stars+'</b><span>星星（换愿望/抽奖）</span></div>'+
+ '<div class="stat"><b>'+S.tasksDoneToday+' 个</b><span>今天完成的真实任务</span></div>'+
+ '<div class="stat"><b>'+S.streak.count+' 天</b><span>连续打卡</span></div></div>'+
+ (S.tasksDoneToday>0?'<p class="hint" style="margin-top:12px">今日闯关小游戏已解锁，今天已玩 '+S.games.plays+' / '+S.gameDailyCap+' 次。</p>'
+  :'<p class="hint" style="margin-top:12px">先完成 1 个真实任务，就能解锁今日闯关小游戏。</p>')+'</div>'+
+ '<div class="card"><h2>'+icon("i-task")+'今天先做这几件</h2><p class="hint">'+AGE_INFO[S.viewAge].tone+(preview?"（正在预览 "+S.viewAge+" 岁档，正式任务仍是 "+S.age+" 岁档）":"")+'</p>'+
+ tasks.map(function(t){return taskRow(t,preview);}).join("")+
+ '<button class="btn soft block" type="button" data-act="tab" data-v="tasks" style="margin-top:12px">看全部任务</button></div>'+
+ '<div class="card"><h2>'+icon("i-heart")+'家长陪同 · 本周 '+S.together.count+' / 3 次</h2>'+
+ '<p class="hint">和爸爸妈妈一起完成，得分钟 + 星星 + 亲子徽章。本周陪同计奖 '+S.together.earnedMin+' / 60 分钟。</p>'+
+ '<div class="bar"><i style="width:'+Math.min(100,S.together.count/3*100)+'%"></i></div>'+
+ togetherRows(true,3)+
+ '<button class="btn soft block" type="button" data-act="tab" data-v="tasks" style="margin-top:12px">看全部陪同任务</button></div>'+
+ (praise?'<div class="card"><h2>'+icon("i-heart")+'家长夸夸卡</h2>'+praise+'</div>':"")+
+ '<div class="card"><h2>'+icon("i-gift")+'愿望商店</h2><p class="hint">愿望自己写，家长定价上架后用星星兑换。</p>'+
+ (S.wishes.length?S.wishes.slice(0,3).map(function(w){return wishRow(w,true);}).join(""):'<div class="empty">还没有愿望，去写下第一个吧。</div>')+
+ '<button class="btn soft block" type="button" data-act="tab" data-v="wishes" style="margin-top:12px">编辑我的愿望</button></div>';
+}
+function pageTasks(){
+ var preview=S.viewAge!==S.age;
+ var seg=["6-8","9-11","12-14"].map(function(a){
+  return '<button type="button" data-act="viewAge" data-v="'+a+'" class="'+(S.viewAge===a?"on":"")+'">'+a+' 岁'+(a===S.age?" · 当前":"")+'</button>';}).join("");
+ var interests=INTERESTS.map(function(x){
+  return '<button type="button" class="chip'+(S.interests.indexOf(x)>=0?" on":"")+'" data-act="interest" data-v="'+x+'">'+x+'</button>';}).join("");
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-task")+'任务打卡赚时间</h2>'+
+ '<p class="hint">规则：学习 +20 分钟 · 家务 +10 分钟（每天最多计奖 2 次）· 运动 +15 分钟 · 基础责任只给星星。每个任务每天只能计奖一次，防重复。</p>'+
+ '<div class="seg" role="tablist" aria-label="年龄档预览">'+seg+'</div>'+
+ '<p class="hint"><b>'+AGE_INFO[S.viewAge].label+'</b>：'+AGE_INFO[S.viewAge].tone+'</p>'+
+ (preview?'<div class="banner amber"><div class="grow">正在<b>预览</b> '+S.viewAge+' 岁档的界面文案、任务和奖励。正式套用需要家长 PIN 确认。</div><button type="button" class="btn small" data-act="applyAge">正式套用此档</button></div>':"")+
+ ageTasks(S.viewAge).map(function(t){return taskRow(t,preview);}).join("")+'</div>'+
+ '<div class="card"><h2>'+icon("i-heart")+'家长陪同模式 · 本周 '+S.together.count+' / 3 次</h2>'+
+ '<p class="hint">邀请家长一起做，家长一键确认，不强制拍照。奖励分钟 + 星星 + 亲子徽章，每周计奖上限 60 分钟（已 '+S.together.earnedMin+' 分钟）。</p>'+
+ '<div class="bar"><i class="amber" style="width:'+Math.min(100,S.together.count/3*100)+'%"></i></div>'+togetherRows(true)+'</div>'+
+ '<div class="card"><h2>我的兴趣标签</h2><p class="hint">自己选，不按性别锁定。'+RECO.boy+'；'+RECO.girl+'。选中的兴趣会优先推荐相关任务。</p>'+
+ '<div class="chips">'+interests+'</div></div>';
+}
+function pageGames(){
+ var unlocked=S.tasksDoneToday>0;
+ var head='<div class="card" style="margin-top:0"><h2>'+icon("i-game")+'年龄闯关小游戏 · '+S.viewAge+' 岁档</h2>'+
+ '<p class="hint">完成真实任务才解锁 · 每日上限 '+S.gameDailyCap+' 次（今日已玩 '+S.games.plays+' 次）· 只奖励星星、徽章和主题，不给玩手机分钟。家长可在设置里关闭。</p>';
+ if(!S.gamesOn)head+='<div class="banner amber"><div class="grow">小游戏已被家长关闭，去完成真实任务和陪同任务吧。</div></div>';
+ else if(!unlocked)head+='<div class="banner amber"><div class="grow"><b>还没解锁</b>：先完成 1 个真实任务（学习/家务/运动/陪同都可以），今天的闯关就打开啦。</div><button type="button" class="btn small" data-act="tab" data-v="tasks">去做任务</button></div>';
+ else if(S.games.plays>=S.gameDailyCap)head+='<div class="banner amber"><div class="grow">今天的小游戏次数用完了（'+S.gameDailyCap+' 次），明天完成任务再来闯关。</div></div>';
+ else head+='<div class="banner green"><div class="grow">已解锁！还可以玩 <b>'+(S.gameDailyCap-S.games.plays)+' 次</b>，通关得星星。</div></div>';
+ var seg=["6-8","9-11","12-14"].map(function(a){
+  return '<button type="button" data-act="viewAge" data-v="'+a+'" class="'+(S.viewAge===a?"on":"")+'">'+a+' 岁游戏</button>';}).join("");
+ head+='<div class="seg">'+seg+'</div></div>';
+ var list=GAMES.filter(function(g){return g.age===S.viewAge;}).map(function(g){
+  var can=S.gamesOn&&unlocked&&S.games.plays<S.gameDailyCap;
+  return '<div class="card"><h2>'+esc(g.name)+' <span class="pill ok">可玩</span></h2><p class="hint">'+esc(g.desc)+'</p>'+
+  '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="reward">通关 <span class="star">★'+g.stars+'</span> + 徽章机会</span>'+
+  '<button type="button" class="btn'+(can?"":" soft")+'" data-act="playGame" data-v="'+g.id+'" '+(can?"":"disabled")+'>'+(can?"开始闯关":(!S.gamesOn?"家长已关闭":(!unlocked?"完成任务解锁":"今日次数用完")))+'</button></div></div>';}).join("");
+ var other=GAMES.filter(function(g){return g.age!==S.viewAge;}).map(function(g){
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(g.name)+'</div><div class="sub">'+g.age+' 岁档 · '+esc(g.desc)+'</div></div><span class="pill">切换年龄档预览</span></div>';}).join("");
+ return head+list+'<div class="card"><h2>其他年龄档游戏</h2><p class="hint">三档共 12 个学习小游戏，点上方年龄切换预览和游玩。</p>'+other+'</div>';
+}
+</script>
+<script>
+"use strict";
+function pageWishes(){
+ var ed=editingWish?S.wishes.filter(function(w){return w.id===editingWish;})[0]:null;
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-gift")+'愿望商店 · ★'+S.stars+'</h2>'+
+ '<p class="hint">孩子自己写愿望、编辑、删除；家长在家长端定价上架。奖励是益智趣味类，不用钱，也和玩手机分钟分开。</p>'+
+ (S.wishes.length?S.wishes.map(function(w){return wishRow(w,false);}).join(""):'<div class="empty">还没有愿望，在下面写一个吧。</div>')+'</div>'+
+ '<div class="card"><h2>'+icon("i-plus")+(ed?"编辑愿望":"写一个新愿望")+'</h2>'+
+ '<label class="f" for="wishName">愿望名称</label><input type="text" id="wishName" maxlength="40" placeholder="例如：周末去公园放风筝" value="'+(ed?esc(ed.name):"")+'">'+
+ '<label class="f" for="wishStars">希望需要多少星星（家长可改价）</label><input type="number" id="wishStars" min="1" max="999" value="'+(ed?ed.stars:20)+'" inputmode="numeric">'+
+ '<label class="f" for="wishNote">备注（可选）</label><input type="text" id="wishNote" maxlength="60" placeholder="例如：和爸爸一起去" value="'+(ed?esc(ed.note):"")+'">'+
+ '<div class="form-actions">'+(ed?'<button class="btn soft" type="button" data-act="wishCancel">取消编辑</button>':"")+
+ '<button class="btn" type="button" data-act="wishSave">'+(ed?"保存修改":"保存愿望")+'</button></div></div>'+
+ lotteryHTML();
+}
+function lotteryHTML(){
+ return '<div class="card"><h2>趣味抽奖 · 5 星一次</h2>'+
+ '<p class="hint">非金钱奖励：夸夸卡、选菜、绘本、星星、主题碎片。和时间额度完全分离，不会多给玩手机分钟。</p>'+
+ '<div class="wheel" id="wheel"><div class="hub" id="wheelHub">点下面<br>开始抽奖</div></div>'+
+ '<button class="btn acc block" type="button" data-act="lottery" '+(S.stars>=5?"":"disabled")+'>用 5 星抽一次（现有 ★'+S.stars+'）</button>'+
+ (S.lotteryLog.length?'<h3>最近抽奖</h3>'+S.lotteryLog.slice(0,5).map(function(l){
+   return '<div class="kv"><span>'+esc(l.date)+' '+esc(l.time)+'</span><b>'+esc(l.prize)+'</b></div>';}).join(""):"")+'</div>';
+}
+function treeSVG(){
+ var stage=S.totalTasks>=30?4:S.totalTasks>=15?3:S.totalTasks>=5?2:S.totalTasks>=1?1:0;
+ var names=["小种子","小芽","小苗","小树","大树"];
+ var leafR=[0,16,30,46,60][stage],trunkH=[8,26,44,62,78][stage];
+ var fruits="";for(var i=0;i<Math.min(8,S.badges.length);i++){
+  var ang=i/8*Math.PI*2;fruits+='<circle cx="'+(100+Math.cos(ang)*leafR*.72)+'" cy="'+(86-trunkH*.35+Math.sin(ang)*leafR*.62)+'" r="6" fill="#f2b23e"/>';}
+ return '<div class="tree-wrap"><svg width="200" height="190" viewBox="0 0 200 190" role="img" aria-label="成长小树：'+names[stage]+'">'+
+ '<ellipse cx="100" cy="172" rx="62" ry="12" fill="var(--card2)"/>'+
+ '<rect x="93" y="'+(168-trunkH)+'" width="14" height="'+trunkH+'" rx="6" fill="#8a5a33"/>'+
+ (stage===0?'<ellipse cx="100" cy="160" rx="13" ry="9" fill="#b07a45"/>':
+ '<circle cx="100" cy="'+(150-trunkH)+'" r="'+leafR+'" fill="var(--pri)"/>'+
+ '<circle cx="'+(100-leafR*.62)+'" cy="'+(158-trunkH)+'" r="'+leafR*.62+'" fill="var(--pri)" opacity=".82"/>'+
+ '<circle cx="'+(100+leafR*.62)+'" cy="'+(158-trunkH)+'" r="'+leafR*.62+'" fill="var(--pri)" opacity=".82"/>'+fruits)+
+ '</svg><div><b>'+names[stage]+'</b><div class="sub">累计完成 '+S.totalTasks+' 个真实任务 · 已结 '+S.badges.length+' 颗徽章果实</div></div></div>';
+}
+function ensureChallenge(){
+ if(S.challenge.date!==dstr()){
+  var pool=CHALLENGES.slice(),opts=[];
+  var seed=new Date().getDate();
+  for(var i=0;i<3;i++){opts.push(pool.splice((seed*3+i*4)%pool.length,1)[0]);}
+  S.challenge={date:dstr(),options:opts,chosen:"",done:false};save();
  }
- if(!items.length){$("pendingList").innerHTML='<div class="empty">没有待确认的，孩子打卡或申请后会出现在这里。</div>';
-   $("approveAll").disabled=true;return;}
- $("approveAll").disabled=false;
- $("pendingList").innerHTML=items.map(function(it){
-  return '<div class="rec"><div class="tic" style="width:42px;height:42px;border-radius:13px;background:#dcf2e6;color:var(--green-d);display:grid;place-items:center;flex:none">'+icon(it.icon)+'</div>'+
-   '<div class="grow"><b>'+esc(it.title)+'</b><div class="sub">'+esc(it.sub)+'</div></div>'+
-   '<button type="button" class="btn small soft" data-reject="'+it.id+'">不通过</button>'+
-   '<button type="button" class="btn small" data-approve="'+it.id+'">通过</button></div>';
- }).join("");
 }
-function renderCustomTasks(){
- $("customTaskList").innerHTML=S.customTasks.length?S.customTasks.map(function(t){
-  return '<div class="rec"><div class="grow"><b>'+esc(t.name)+'</b><div class="sub">+'+t.min+' 分钟 · ★'+t.stars+'</div></div>'+
-   '<button type="button" class="icon-btn" data-ct-del="'+t.id+'" aria-label="删除任务">'+icon("i-trash")+'</button></div>';
- }).join(""):'<p class="hint" style="margin:6px 0 0">还没有自定义任务。</p>';
+function pageGrow(){
+ ensureChallenge();
+ var badges=BADGES.map(function(b){var got=S.badges.indexOf(b.id)>=0;
+  return '<div class="badge'+(got?" earned":"")+'"><div class="bi">'+esc(b.ch)+'</div><b>'+esc(b.name)+'</b><span>'+esc(b.desc)+(got?" · 已获得":"")+'</span></div>';}).join("");
+ var milestones=[1,3,5,10,15,20,30,50];
+ var map=milestones.map(function(m,i){
+  var cls=S.totalTasks>=m?"done":(i===0||S.totalTasks>=milestones[i-1])?"now":"";
+  return (i?'<div class="map-link"></div>':"")+'<div class="map-node '+cls+'">'+m+'<br>任务</div>';}).join("");
+ var chal=S.challenge.options.map(function(o){
+  var chosen=S.challenge.chosen===o;
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(o)+'</div><div class="sub">每日三选一 · 完成得 ★3</div></div>'+
+  (S.challenge.done&&chosen?'<span class="pill ok">已完成</span>':
+   chosen?'<button type="button" class="btn small acc" data-act="challengeDone">我完成了</button>':
+   '<button type="button" class="btn small soft" data-act="challengePick" data-v="'+esc(o)+'" '+(S.challenge.chosen?"disabled":"")+'>选这个</button>')+'</div>';}).join("");
+ var famDone=Math.min(S.family.goal,S.totalTasks% (S.family.goal+1)===0&&S.totalTasks>0?S.family.goal:S.totalTasks%S.family.goal);
+ var themes=THEMES.map(function(t){
+  var owned=S.unlockedThemes.indexOf(t.id)>=0,cur=S.theme===t.id;
+  return '<div class="stat"><div class="theme-swatch" style="background:'+t.css+'"></div><b style="font-size:16px">'+t.name+'</b>'+
+  '<span>'+t.desc+(t.cost?" · ★"+t.cost:" · 免费")+'</span><div style="margin-top:10px">'+
+  (cur?'<span class="pill ok">使用中</span>':owned?'<button type="button" class="btn small" data-act="themeUse" data-v="'+t.id+'">使用主题</button>':
+  '<button type="button" class="btn small soft" data-act="themeBuy" data-v="'+t.id+'" '+(S.stars>=t.cost?"":"disabled")+'>★'+t.cost+' 解锁</button>')+'</div></div>';}).join("");
+ var praise=S.praiseCards.length?S.praiseCards.slice(0,6).map(function(p){
+  return '<div class="praise-card"><b>家长夸夸卡</b><div style="margin-top:5px;line-height:1.65">'+esc(p.text)+'</div><div class="sub">'+esc(p.date)+' '+esc(p.time)+'</div></div>';}).join("")
+  :'<div class="empty">还没有夸夸卡。完成陪同任务或家长在家长端送一张吧。</div>';
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-sprout")+'成长小树</h2>'+treeSVG()+
+ '<div class="grid3" style="margin-top:14px"><div class="stat"><b>'+S.streak.count+' 天</b><span>连续打卡</span></div>'+
+ '<div class="stat"><b>'+S.totalTasks+' 个</b><span>累计真实任务</span></div>'+
+ '<div class="stat"><b>★'+S.totalStars+'</b><span>累计获得星星</span></div></div></div>'+
+ '<div class="card"><h2>任务地图</h2><p class="hint">沿着小路完成任务，点亮每一个站点。</p><div class="map-path">'+map+'</div></div>'+
+ '<div class="card"><h2>每日三选一挑战</h2><p class="hint">每天从 3 个挑战里选 1 个，完成得 ★3（不给分钟）。</p>'+chal+'</div>'+
+ '<div class="card"><h2>家庭合作目标</h2><p class="hint">全家一起攒：累计完成 '+S.family.goal+' 个任务点亮一轮，陪同任务也算。当前进度 '+famDone+' / '+S.family.goal+'，本周陪同 '+S.together.count+' / 3 次。</p>'+
+ '<div class="bar"><i style="width:'+(famDone/S.family.goal*100)+'%"></i></div></div>'+
+ '<div class="card"><h2>成就徽章 · '+S.badges.length+' / '+BADGES.length+'</h2><div class="badge-grid">'+badges+'</div></div>'+
+ '<div class="card"><h2>'+icon("i-heart")+'家长夸夸卡</h2>'+praise+'</div>'+
+ '<div class="card"><h2>主题解锁</h2><p class="hint">用星星或抽奖主题碎片（现有 '+S.themeShards+' 片）解锁界面主题。</p><div class="grid2">'+themes+'</div></div>'+
+ lotteryHTML();
 }
-function renderUsage(){
- var today=usageByDevice("today"),all=usageByDevice("all");
+</script>
+<script>
+"use strict";
+function pendingItems(){
+ var items=S.pending.map(function(p){return{id:p.id,kind:p.kind,p:p};});
+ if(S.playReq&&S.playReq.status==="pending")items.unshift({id:"__play",kind:"play",p:S.playReq});
+ if(S.together.invite)items.unshift({id:"__together",kind:"together",p:S.together.invite});
+ return items;
+}
+function pageReview(){
+ var items=pendingItems();
+ var grantMin=items.reduce(function(s,it){return s+(it.kind==="task"||it.kind==="together"?it.p.min:0);},0);
+ var estSec=items.length*10;
+ var head='<div class="card" style="margin-top:0"><h2>'+icon("i-check")+'今日审核</h2>'+
+ '<div class="grid3" style="margin-top:10px"><div class="stat"><b>'+items.length+' 项</b><span>待确认</span></div>'+
+ '<div class="stat"><b>约 '+(estSec<60?estSec+" 秒":Math.ceil(estSec/60)+" 分钟")+'</b><span>预计审核耗时</span></div>'+
+ '<div class="stat"><b>+'+grantMin+' 分钟</b><span>通过后发放</span></div></div>'+
+ '<p class="hint" style="margin-top:12px">低负担审核：扫一眼没问题就一键批量通过；也可以逐项通过、改时长或打回选原因。'+
+ (S.autoSmall?S.autoSmallMin+' 分钟以内小额任务自动放行'+(S.spotCheck?"，并进入免审抽查列表":"")+"。":"小额自动放行已关闭。")+'</p>'+
+ '<button class="btn block" type="button" data-act="approveAll" '+(items.length?"":"disabled")+'>一键批量通过全部（'+items.length+' 项）</button></div>';
+ var list=items.length?items.map(function(it){
+  var p=it.p,title,sub,thumb="";
+  if(it.kind==="task"){title="任务打卡："+p.name;sub="通过后 +"+p.min+" 分钟 · ★"+p.stars+(p.note?" · 孩子说："+p.note:"");
+    if(p.photo)thumb='<img class="thumb" src="'+p.photo+'" alt="打卡照片">';}
+  else if(it.kind==="wish"){title="兑换愿望："+p.name;sub="已扣 ★"+p.stars+"，确认后请兑现；打回退回星星";}
+  else if(it.kind==="play"){title="申请玩"+p.device+" "+p.min+" 分钟";sub=p.purpose+(inBan()?" · 现在是禁玩时段":"")+" · 钱包 "+S.balance+" 分钟 · 今日还能玩 "+remainingToday()+" 分钟";}
+  else{title="陪同邀请："+p.name;sub="孩子邀请您一起完成，确认后 +"+p.min+" 分钟 · ★"+p.stars+"，不强制拍照";}
+  var adjust=(it.kind==="task"||it.kind==="play"||it.kind==="together")?
+   '<button type="button" class="btn small soft" data-act="adjustMin" data-v="'+it.id+'">改时长</button>':"";
+  return '<div class="card"><div class="rowitem" style="border:0;padding:0">'+thumb+'<div class="grow"><div class="name">'+esc(title)+'</div>'+
+  '<div class="sub">'+esc(sub)+'</div></div></div>'+
+  '<div class="form-actions"><button type="button" class="btn soft" data-act="rejectAsk" data-v="'+it.id+'">打回</button>'+adjust+
+  '<button type="button" class="btn" data-act="approve" data-v="'+it.id+'">通过</button></div></div>';}).join("")
+  :'<div class="card"><div class="empty">没有待确认的。孩子打卡、申请玩手机或邀请陪同后会出现在这里。</div></div>';
+ var spot=S.spotList.length?'<div class="card"><h2>免审抽查（小额自动放行）</h2><p class="hint">这些小额任务已自动到账，家长抽空扫一眼即可；发现不对可撤销扣回。</p>'+
+  S.spotList.slice(0,10).map(function(x){
+   return '<div class="rowitem"><div class="grow"><div class="name">'+esc(x.name)+'</div><div class="sub">'+esc(x.date)+' '+esc(x.time)+' · 已自动 +'+x.min+' 分钟 · ★'+x.stars+(x.note?" · "+esc(x.note):"")+'</div></div>'+
+   '<button type="button" class="btn small soft" data-act="spotOk" data-v="'+x.id+'">确认无误</button>'+
+   '<button type="button" class="btn small danger" data-act="spotRevoke" data-v="'+x.id+'">撤销扣回</button></div>';}).join("")+'</div>':"";
+ return alertsHTML()+head+list+spot+praiseSendHTML();
+}
+function praiseSendHTML(){
+ return '<div class="card"><h2>'+icon("i-heart")+'送一张夸夸卡</h2><p class="hint">夸奖比惩罚更管用，孩子端会立刻看到。</p>'+
+ '<div class="chips">'+PRAISES.map(function(p){return '<button type="button" class="chip" data-act="praiseSend" data-v="'+esc(p)+'">'+esc(p)+'</button>';}).join("")+'</div>'+
+ '<label class="f" for="praiseCustom">自己写一句</label><input type="text" id="praiseCustom" maxlength="80" placeholder="例如：今天主动收拾书桌，太棒了">'+
+ '<div class="form-actions"><button class="btn" type="button" data-act="praiseCustomSend">发送夸夸卡</button></div></div>';
+}
+function pageLibrary(){
+ var libs=LIBRARY.map(function(l){
+  var applied=S.libraryApplied.indexOf(l.id)>=0;
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(l.name)+'</div><div class="sub">'+esc(l.desc)+' · '+l.tasks.length+' 个任务：'+l.tasks.map(function(t){return esc(t[0]);}).join("、")+'</div></div>'+
+  '<button type="button" class="btn small'+(applied?" soft":"")+'" data-act="applyLib" data-v="'+l.id+'" '+(applied?"disabled":"")+'>'+(applied?"已套用":"一键套用")+'</button></div>';}).join("");
+ var ed=editingCustom?S.customTasks.filter(function(t){return t.id===editingCustom;})[0]:null;
+ var customs=S.customTasks.length?S.customTasks.map(function(t){
+  return '<div class="rowitem"><div class="tic">'+esc(t.ch||"任")+'</div><div class="grow"><div class="name">'+esc(t.name)+'</div>'+
+  '<div class="sub">'+(t.min>0?"+"+t.min+" 分钟":"只给星星")+' · ★'+t.stars+(t.sub?" · "+esc(t.sub):"")+'</div></div>'+
+  '<button type="button" class="btn small soft" data-act="customEdit" data-v="'+t.id+'">编辑</button>'+
+  '<button type="button" class="btn small danger" data-act="customDel" data-v="'+t.id+'">删除</button></div>';}).join("")
+  :'<div class="empty">还没有自定义任务，在下方添加或套用模板。</div>';
+ var wishAdmin=S.wishes.length?S.wishes.map(function(w){
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(w.name)+' '+(w.status==="shelf"?'<span class="pill ok">已上架</span>':w.status==="redeemed"?'<span class="pill">已兑换</span>':'<span class="pill wait">待上架</span>')+'</div>'+
+  '<div class="sub">★'+w.stars+(w.note?" · "+esc(w.note):"")+' · '+(w.by==="child"?"孩子写的":"家长添加")+'</div></div>'+
+  '<button type="button" class="btn small soft" data-act="wishPrice" data-v="'+w.id+'">定价/编辑</button>'+
+  (w.status!=="shelf"?'<button type="button" class="btn small" data-act="wishShelf" data-v="'+w.id+'">上架</button>':
+   '<button type="button" class="btn small soft" data-act="wishUnshelf" data-v="'+w.id+'">下架</button>')+
+  '<button type="button" class="btn small danger" data-act="wishDel" data-v="'+w.id+'">删除</button></div>';}).join("")
+  :'<div class="empty">暂无愿望。</div>';
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-lib")+'任务库模板</h2><p class="hint">一键套用整包任务，不用逐个录入。套用后可在下方编辑删除。</p>'+libs+'</div>'+
+ '<div class="card"><h2>'+icon("i-plus")+(ed?"编辑自定义任务":"自定义任务")+'</h2>'+
+ '<label class="f" for="ctName">任务名称</label><input type="text" id="ctName" maxlength="40" placeholder="例如：背 10 个英语单词" value="'+(ed?esc(ed.name):"")+'">'+
+ '<label class="f" for="ctSub">说明（可选）</label><input type="text" id="ctSub" maxlength="60" placeholder="例如：读给家长听" value="'+(ed?esc(ed.sub||""):"")+'">'+
+ '<div class="grid2"><div><label class="f" for="ctMin">奖励分钟（0=只给星星）</label><input type="number" id="ctMin" min="0" max="60" value="'+(ed?ed.min:10)+'" inputmode="numeric"></div>'+
+ '<div><label class="f" for="ctStars">奖励星星</label><input type="number" id="ctStars" min="0" max="99" value="'+(ed?ed.stars:2)+'" inputmode="numeric"></div></div>'+
+ '<div class="form-actions">'+(ed?'<button class="btn soft" type="button" data-act="customCancel">取消</button>':"")+
+ '<button class="btn" type="button" data-act="customSave">'+(ed?"保存修改":"添加任务")+'</button></div>'+
+ '<h3>已有自定义任务</h3>'+customs+'</div>'+
+ '<div class="card"><h2>'+icon("i-gift")+'愿望商店管理</h2><p class="hint">孩子写愿望，家长定价、上架、编辑、删除。</p>'+wishAdmin+
+ '<label class="f" for="pwName">家长添加愿望</label><input type="text" id="pwName" maxlength="40" placeholder="例如：周末一起包饺子">'+
+ '<label class="f" for="pwStars">星星价格</label><input type="number" id="pwStars" min="1" max="999" value="40" inputmode="numeric">'+
+ '<div class="form-actions"><button class="btn" type="button" data-act="parentWishAdd">添加并上架</button></div></div>';
+}
+function pageTogetherParent(){
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-heart")+'家长陪同模式</h2>'+
+ '<p class="hint">本周目标 3 次（已 '+S.together.count+' 次）· 每周计奖上限 60 分钟（已计 '+S.together.earnedMin+' 分钟）· 一键确认，不强制拍照，确认时可送夸夸。</p>'+
+ '<div class="bar"><i class="amber" style="width:'+Math.min(100,S.together.count/3*100)+'%"></i></div>'+
+ '<div class="switch-row"><div class="grow"><div class="name">开启陪同模式</div><div class="sub">关闭后孩子端不再显示陪同任务</div></div>'+
+ '<button type="button" class="switch'+(S.togetherOn?" on":"")+'" data-act="toggleTogether" aria-label="陪同模式开关"></button></div>'+
+ (S.together.invite?'<div class="banner amber"><div class="grow">孩子正在邀请您：<b>'+esc(S.together.invite.name)+'</b></div>'+
+ '<button type="button" class="btn small" data-act="confirmTogether" data-v="'+S.together.invite.id+'">一键确认完成</button></div>':"")+
+ togetherRows(false)+'</div>'+praiseSendHTML();
+}
+function last7(){var out=[];for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);out.push(dstr(d));}return out;}
+function pageReport(){
+ var days=last7();
+ var earned={},used={};days.forEach(function(d){earned[d]=0;used[d]=0;});
+ S.taskLog.forEach(function(x){if(earned[x.date]!=null)earned[x.date]+=x.min;});
+ S.usage.forEach(function(u){if(used[u.date]!=null)used[u.date]+=u.actualMin;});
+ var maxV=Math.max(30,Math.max.apply(null,days.map(function(d){return Math.max(earned[d],used[d]);})));
+ var chart='<div class="chart">'+days.map(function(d){
+  return '<div class="col"><div class="bars"><div class="b1" style="height:'+Math.max(3,earned[d]/maxV*96)+'px" title="赚 '+earned[d]+'"></div>'+
+  '<div class="b2" style="height:'+Math.max(3,used[d]/maxV*96)+'px" title="用 '+used[d]+'"></div></div><span>'+d.slice(5)+'</span></div>';}).join("")+'</div>'+
+ '<div class="legend"><span><i style="background:var(--pri)"></i>赚到分钟</span><span><i style="background:var(--acc)"></i>游玩分钟</span></div>';
+ var weekEarned=days.reduce(function(s,d){return s+earned[d];},0),weekUsed=days.reduce(function(s,d){return s+used[d];},0);
+ var weekTasks=S.taskLog.filter(function(x){return days.indexOf(x.date)>=0;}).length;
+ var planned=ageTasks(S.age).length*7;
+ var rate=planned?Math.min(100,Math.round(weekTasks/planned*100)):0;
+ var ledgerSum=S.ledger.reduce(function(s,l){return s+l.min;},0);
+ var anomalies=S.anomalies.length?S.anomalies.slice(0,8).map(function(a){
+  return '<div class="kv"><span>'+esc(a.date)+' '+esc(a.time)+'</span><b>'+esc(a.text)+'</b></div>';}).join("")
+  :'<div class="empty">暂无异常提醒，节奏很健康。</div>';
+ var ledgerRows=S.ledger.slice(0,20).map(function(l){
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(l.kind)+'</div><div class="sub">'+esc(l.date)+' '+esc(l.time)+(l.note?" · "+esc(l.note):"")+'</div></div>'+
+  '<b style="color:'+(l.min>=0?"var(--pri-d)":"var(--red)")+'">'+(l.min>0?"+":"")+l.min+' 分钟'+(l.stars?" · ★"+(l.stars>0?"+":"")+l.stars:"")+'</b></div>';}).join("");
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-chart")+'成长报告 · 近 7 天周报</h2>'+chart+
+ '<div class="grid2" style="margin-top:14px"><div class="stat"><b>'+weekEarned+' 分钟</b><span>本周赚到（时间收入）</span></div>'+
+ '<div class="stat"><b>'+weekUsed+' 分钟</b><span>本周游玩（时间支出）</span></div>'+
+ '<div class="stat"><b>'+rate+'%</b><span>任务完成率（本周 '+weekTasks+' 个）</span></div>'+
+ '<div class="stat"><b>'+S.streak.count+' 天</b><span>连续打卡 · 累计 '+S.totalTasks+' 个任务</span></div></div>'+
+ '<p class="hint" style="margin-top:12px">今日：赚 '+S.earnedToday+' 分钟 · 用 '+S.usedToday+' / '+S.limit+' 分钟 · 钱包 '+S.balance+' 分钟 · 家务计奖 '+S.houseToday+' / 2 次 · 陪同本周 '+S.together.count+' / 3 次。</p></div>'+
+ '<div class="card"><h2>异常提醒</h2>'+anomalies+'</div>'+
+ '<div class="card"><h2>时间流水对账</h2><p class="hint">流水分钟合计 '+ledgerSum+'，钱包余额 '+S.balance+'，'+(ledgerSum===S.balance?"账目一致。":"差额来自结转/迁移调整，请以下方明细为准。")+'</p>'+ledgerRows+'</div>';
+}
+function usageByDevice(todayOnly){var out={"手机":0,"平板":0,"电脑":0};
+ S.usage.forEach(function(u){if(todayOnly&&u.date!==dstr())return;if(out[u.device]!=null)out[u.device]+=u.actualMin;});return out;}
+function pageSettings(){
+ var today=usageByDevice(true),all=usageByDevice(false);
  var todayTotal=today["手机"]+today["平板"]+today["电脑"];
- function bar(label,min,max){
-   var pct=max>0?Math.min(100,min/max*100):0;
-   return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+icon(deviceIcon(label))+' '+label+'</span><b>'+min+' 分钟</b></div>'+
-    '<div class="bar"><i class="'+(min>max?"over":"")+'" style="width:'+pct+'%"></i></div></div>';
+ var manualToday=S.manualOther.filter(function(m){return m.date===dstr();}).reduce(function(s,m){return s+m.min;},0);
+ function bar(label,min){var pct=Math.min(100,min/S.limit*100);
+  return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>'+icon(deviceIcon(label))+' '+label+'（今日）</span><b>'+min+' 分钟</b></div>'+
+  '<div class="bar"><i class="'+(min>S.limit?"over":"")+'" style="width:'+pct+'%"></i></div></div>';}
+ var usageRows=S.usage.length?S.usage.slice(0,12).map(function(u){
+  return '<div class="rowitem"><div class="tic">'+icon(deviceIcon(u.device))+'</div><div class="grow"><div class="name">'+esc(u.device)+' · '+esc(u.purpose)+'</div>'+
+  '<div class="sub">'+esc(u.date)+' '+esc(u.time)+(u.manual?" · 家长手动录入":" · 申请计时")+'</div></div><b>'+u.actualMin+' 分钟</b></div>';}).join("")
+  :'<div class="empty">还没有使用记录。</div>';
+ function sw(label,sub,key){return '<div class="switch-row"><div class="grow"><div class="name">'+label+'</div><div class="sub">'+sub+'</div></div>'+
+  '<button type="button" class="switch'+(S[key]?" on":"")+'" data-act="toggle" data-v="'+key+'" aria-label="'+label+'"></button></div>';}
+ return '<div class="card" style="margin-top:0"><h2>'+icon("i-phone")+'设备使用检测（家长可见）</h2>'+
+ '<p class="hint">网页只能检测本机类型与本页前台/后台时长，读不到其他 App 的真实用量；其他 App 时长请手动录入对照上限。</p>'+
+ '<div class="kv"><span>本机类型</span><b>'+DEV.type+'（'+DEV.os+'）</b></div>'+
+ '<div class="kv"><span>屏幕 / 窗口</span><b>'+DEV.screen+' / '+DEV.viewport+'</b></div>'+
+ '<div class="kv"><span>网络</span><b>'+DEV.online+' · '+esc(DEV.net)+'</b></div>'+
+ '<div class="kv"><span>打开次数</span><b>'+S.opens+' 次</b></div>'+
+ '<div class="kv"><span>前台时长（累计）</span><b>'+fmtDur(S.fgSec+(document.hidden?0:(Date.now()-pageStart)/1000))+'</b></div>'+
+ '<div class="kv"><span>后台时长（累计）</span><b>'+fmtDur(S.bgSec)+'</b></div>'+
+ '<div class="kv"><span>最后活跃</span><b>'+esc(S.lastActive||"—")+'</b></div>'+
+ '<div class="grid2" style="margin-top:12px"><div class="stat"><b>'+todayTotal+' 分钟</b><span>今日设备总用时 / 上限 '+S.limit+'</span></div>'+
+ '<div class="stat"><b>'+manualToday+' 分钟</b><span>今日手动录入其他 App</span></div></div>'+
+ bar("手机",today["手机"])+bar("平板",today["平板"])+bar("电脑",today["电脑"])+
+ '<p class="hint" style="margin-top:12px">累计：手机 '+all["手机"]+' · 平板 '+all["平板"]+' · 电脑 '+all["电脑"]+' 分钟。今日合计含手动录入共 '+(todayTotal+manualToday)+' 分钟，'+((todayTotal+manualToday)>S.limit?"已超过每日上限。":"在每日上限内。")+'</p>'+
+ '<label class="f">手动录入其他 App 时长</label><div class="chips" id="manualDevice">'+
+ ["手机","平板","电脑"].map(function(d,i){return '<button type="button" class="chip'+(i===0?" on":"")+'" data-act="chipPick" data-v="'+d+'">'+d+'</button>';}).join("")+'</div>'+
+ '<label class="f" for="manualApp">App 名称</label><input type="text" id="manualApp" maxlength="30" placeholder="例如：视频App">'+
+ '<label class="f" for="manualMin">分钟数</label><input type="number" id="manualMin" min="1" max="600" placeholder="例如 30" inputmode="numeric">'+
+ '<div class="form-actions"><button class="btn soft" type="button" data-act="manualAdd">录入到今天</button></div>'+usageRows+'</div>'+
+ '<div class="card"><h2>'+icon("i-set")+'规则设置</h2>'+
+ '<label class="f" for="setName">孩子昵称</label><input type="text" id="setName" maxlength="12" value="'+esc(S.name)+'">'+
+ '<label class="f">年龄档（正式套用）</label><div class="seg">'+["6-8","9-11","12-14"].map(function(a){
+   return '<button type="button" data-act="setAge" data-v="'+a+'" class="'+(S.age===a?"on":"")+'">'+a+' 岁</button>';}).join("")+'</div>'+
+ '<div class="grid2"><div><label class="f" for="setLimit">每日上限（分钟）</label><input type="number" id="setLimit" min="10" max="480" value="'+S.limit+'" inputmode="numeric"></div>'+
+ '<div><label class="f" for="setSingle">单次上限（分钟）</label><input type="number" id="setSingle" min="10" max="180" step="10" value="'+S.singleLimit+'" inputmode="numeric"></div></div>'+
+ '<div class="grid2"><div><label class="f" for="setBanStart">禁玩开始</label><input type="time" id="setBanStart" value="'+esc(S.banStart)+'"></div>'+
+ '<div><label class="f" for="setBanEnd">禁玩结束</label><input type="time" id="setBanEnd" value="'+esc(S.banEnd)+'"></div></div>'+
+ '<div class="grid2"><div><label class="f" for="setAutoMin">小额自动放行（分钟以内）</label><input type="number" id="setAutoMin" min="0" max="30" step="5" value="'+S.autoSmallMin+'" inputmode="numeric"></div>'+
+ '<div><label class="f" for="setGameCap">小游戏每日次数上限</label><input type="number" id="setGameCap" min="0" max="10" value="'+S.gameDailyCap+'" inputmode="numeric"></div></div>'+
+ sw("小额自动放行","小额任务/申请免审，减轻家长负担","autoSmall")+
+ sw("免审抽查","自动放行的任务进入抽查列表","spotCheck")+
+ sw("学习小游戏","关闭后孩子端不能玩闯关游戏","gamesOn")+
+ sw("家长陪同模式","关闭后隐藏陪同任务","togetherOn")+
+ '<label class="f" for="setPin">家长 PIN（4 位数字，默认 1234）</label><input type="text" id="setPin" maxlength="4" inputmode="numeric" value="'+esc(S.pin)+'">'+
+ '<div class="form-actions"><button class="btn" type="button" data-act="saveSettings">保存设置</button></div></div>'+
+ '<div class="card"><h2>合规说明与儿童隐私</h2>'+
+ '<details><summary>使用规则说明</summary><p>孩子完成真实任务经家长审核（或小额自动放行并抽查）后获得娱乐分钟；每日上限、单次上限与禁玩时段共同约束游玩。奖励当天有效，次日最多结转 30 分钟。抽奖与愿望只用星星，不涉及金钱。</p></details>'+
+ '<details><summary>儿童隐私</summary><p>免登录使用，不收集姓名、手机号等个人信息；昵称、任务照片、记录只保存在本机浏览器 localStorage，不上传服务器。拍照打卡可选，也可用一句话代替。家长可随时导出或删除全部数据。</p></details>'+
+ '<details><summary>防沉迷与健康提示</summary><p>建议每日娱乐不超过家长设定的上限，21:30 后进入禁玩时段；游玩剩 5 分钟与 1 分钟会提醒，结束后建议远眺休息。本页面不能强制锁定其他 App，需配合系统自带的使用时间管理功能。</p></details>'+
+ '<details><summary>测试反馈</summary><p>把不好用的地方写下来，复制后发回给我们。</p>'+
+ '<textarea id="feedback" maxlength="500" placeholder="例如：审核很方便，希望任务再多一点…">'+esc(S.feedback||"")+'</textarea>'+
+ '<div class="form-actions"><button class="btn soft" type="button" data-act="feedbackSave">保存反馈</button><button class="btn" type="button" data-act="feedbackCopy">复制反馈</button></div></details></div>'+
+ '<div class="card"><h2>数据管理</h2><p class="hint">数据只存在这台设备。换手机前先导出备份；删除后不可恢复。</p>'+
+ '<div class="grid2"><button class="btn soft" type="button" data-act="exportHtml">下载离线版 HTML</button>'+
+ '<button class="btn soft" type="button" data-act="exportData">导出数据</button>'+
+ '<button class="btn soft" type="button" data-act="importData">导入数据</button>'+
+ '<button class="btn danger" type="button" data-act="resetAsk">删除数据 / 重置</button></div>'+
+ '<input type="file" id="importFile" accept=".json,application/json" style="display:none"></div>';
+}
+</script>
+<script>
+"use strict";
+/* ===== sheets ===== */
+function showSheet(html){$("sheetBox").innerHTML=html;$("sheetOverlay").classList.add("show");}
+function hideSheet(){$("sheetOverlay").classList.remove("show");gameState=null;}
+function sheetActions(okText,okAct,okClass){
+ return '<div class="form-actions"><button class="btn soft" type="button" data-act="closeSheet">取消</button>'+
+ '<button class="btn '+(okClass||"")+'" type="button" data-act="'+okAct+'">'+okText+'</button></div>';}
+function openPlay(){
+ if(S.session){showTimer();return;}
+ if(S.playReq&&(S.playReq.status==="pending"||S.playReq.status==="approved")){toast("已有申请在处理中");return;}
+ sheetState={device:DEV.type==="电脑"?"电脑":DEV.type,min:10,purpose:"小游戏"};
+ drawPlay();
+}
+function drawPlay(){
+ var rem=remainingToday();
+ function chips(id,vals,cur){return '<div class="chips">'+vals.map(function(v){
+  return '<button type="button" class="chip'+(String(cur)===String(v)?" on acc":"")+'" data-act="playPick" data-k="'+id+'" data-v="'+v+'">'+v+(id==="min"?" 分钟":"")+'</button>';}).join("")+'</div>';}
+ showSheet('<h2>我要玩手机</h2><p class="hint">钱包 '+S.balance+' 分钟 · 今日还能玩 '+rem+' 分钟 · 每日上限 '+S.limit+' · 单次上限 '+S.singleLimit+' 分钟'+
+ (inBan()?' · <b>现在是禁玩时段 '+esc(S.banStart)+'—'+esc(S.banEnd)+'，申请需家长批准</b>':"")+
+ '<br>'+(S.autoSmall?S.autoSmallMin+' 分钟以内小额自动放行，不用等家长。':"提交后等家长批准。")+'</p>'+
+ '<label class="f">用哪个设备（本机检测：'+DEV.type+'）</label>'+chips("device",["手机","平板","电脑"],sheetState.device)+
+ '<label class="f">玩多久（10 分钟递进）</label><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">'+
+ '<span class="stepper"><button type="button" data-act="playStep" data-v="-10" aria-label="减少10分钟">−</button><b>'+sheetState.min+' 分钟</b>'+
+ '<button type="button" data-act="playStep" data-v="10" aria-label="增加10分钟">+</button></span></div>'+chips("min",[10,20,30,40,50,60],sheetState.min)+
+ '<label class="f">想玩什么</label>'+chips("purpose",["小游戏","看动画","听故事","学习App","和家人视频"],sheetState.purpose)+
+ sheetActions("提交申请","playSubmit","acc"));
+}
+function submitPlay(){
+ var min=sheetState.min;
+ if(min>S.singleLimit){toast("单次最多 "+S.singleLimit+" 分钟");return;}
+ if(min>S.balance){toast("钱包只有 "+S.balance+" 分钟，先做任务赚时间吧");anomaly("申请超过钱包余额被拦下");save();return;}
+ if(S.usedToday+min>S.limit){toast("今天上限 "+S.limit+" 分钟，还能玩 "+Math.max(0,S.limit-S.usedToday)+" 分钟");anomaly("申请超过每日上限被拦下");save();return;}
+ S.playReq={device:sheetState.device,min:min,purpose:sheetState.purpose,status:"pending",date:dstr(),time:tstr()};
+ if(inBan()){S.banAttempts++;anomaly("禁玩时段内提交游玩申请 "+min+" 分钟");}
+ if(S.autoSmall&&min<=S.autoSmallMin&&!inBan()){
+   S.playReq.status="approved";addLedger("小额自动放行",0,0,sheetState.device+sheetState.purpose+" "+min+" 分钟");
+   hideSheet();save();render();toast("小额自动放行，点「开始玩」计时");return;
  }
- $("usageStats").innerHTML=
-  '<div class="grid2"><div class="stat"><b>'+todayTotal+' 分钟</b><span>今日设备总用时</span></div>'+
-  '<div class="stat"><b>'+S.limit+' 分钟</b><span>每日上限</span></div></div>'+
-  bar("手机",today["手机"],S.limit)+bar("平板",today["平板"],S.limit)+bar("电脑",today["电脑"],S.limit)+
-  '<p class="hint" style="margin-top:12px">累计：手机 '+all["手机"]+' 分钟 · 平板 '+all["平板"]+' 分钟 · 电脑 '+all["电脑"]+' 分钟</p>';
- $("usageSummary").innerHTML=
-  '<div class="grid2"><div class="stat"><b>'+todayTotal+' 分钟</b><span>今日总用时（手机 '+today["手机"]+' / 平板 '+today["平板"]+'）</span></div>'+
-  '<div class="stat"><b id="pageTimeStat">'+fmtDur(S.pageSecToday)+'</b><span>今天在本页停留</span></div></div>';
- $("usageList").innerHTML=S.usage.length?S.usage.slice(0,15).map(function(u){
-  return '<div class="rec"><div class="tic" style="width:42px;height:42px;border-radius:13px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;flex:none;color:var(--sub)">'+icon(deviceIcon(u.device))+'</div>'+
-   '<div class="grow"><b>'+esc(u.device)+' · '+esc(u.purpose)+'</b><div class="sub">'+esc(u.date)+' '+esc(u.time)+(u.manual?" · 家长补记":"")+'</div></div>'+
-   '<b>'+u.actualMin+' 分钟</b></div>';
- }).join(""):'<div class="empty">还没有使用记录，申请玩一次就会记在这里。</div>';
+ hideSheet();save();render();toast("申请已提交，等家长批准");
 }
-function renderDevice(){
- var rows=[
-  ["本机类型",DEV.type+"（"+DEV.os+"）"],
-  ["屏幕分辨率",DEV.screen+" · 像素比 "+DEV.dpr],
-  ["页面窗口",DEV.viewport],
-  ["触控点数",DEV.touch>0?DEV.touch+" 点（支持触摸）":"不支持触摸"],
-  ["网络状态",DEV.online+" · "+DEV.net],
-  ["运营商","网页无法读取（移动/联通/电信均可打开）"],
-  ["累计打开",S.opens+" 次"],
-  ["今日停留",fmtDur(S.pageSecToday)]
- ];
- $("deviceInfo").innerHTML=rows.map(function(r){
-  return '<div class="kv"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>';}).join("");
+function startSession(){
+ if(!S.playReq||S.playReq.status!=="approved")return;
+ var r=S.playReq;
+ if(r.min>S.balance||S.usedToday+r.min>S.limit){toast("余额或今日上限不足，无法开始");return;}
+ S.balance-=r.min;S.usedToday+=r.min;
+ S.session={device:r.device,purpose:r.purpose,totalMin:r.min,endsAt:Date.now()+r.min*60000,startedAt:Date.now(),warned5:false,warned1:false};
+ addLedger("游玩预扣",-r.min,0,r.device+" · "+r.purpose+" "+r.min+" 分钟");
+ S.playReq=null;save();render();showTimer();
 }
+function sessionRemainSec(){return S.session?Math.max(0,(S.session.endsAt-Date.now())/1000):0;}
+function endSession(finished){
+ if(!S.session)return;
+ var remainSec=sessionRemainSec();
+ var refund=finished?0:Math.floor(remainSec/60);
+ var actualMin=Math.max(1,Math.round((S.session.totalMin*60-remainSec)/60));
+ if(finished)actualMin=S.session.totalMin;
+ S.usage.unshift({id:uid(),date:dstr(),time:tstr(),device:S.session.device,purpose:S.session.purpose,actualMin:actualMin,manual:false});
+ if(refund>0){S.balance+=refund;S.usedToday=Math.max(0,S.usedToday-refund);
+   addLedger("提前结束退回",refund,0,S.session.device+"剩余退回钱包");awardBadge("early");}
+ var dev=S.session.device;S.session=null;save();hideTimer();render();
+ toast(finished?"时间到啦，护眼休息一下":"已结束，退回 "+refund+" 分钟到钱包（"+dev+"）");
+ if(finished)openEye();
+}
+function beep(){try{var ctx=beep._c||(beep._c=new (window.AudioContext||window.webkitAudioContext)());
+ var o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);
+ o.frequency.value=880;g.gain.value=.12;o.start();o.stop(ctx.currentTime+.35);}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([120,60,120]);}
+function showTimer(){$("timerFull").classList.add("show");updateTimerUI();}
+function hideTimer(){$("timerFull").classList.remove("show");}
+function updateTimerUI(){
+ var els=document.querySelectorAll(".remainTxt");
+ if(!S.session){hideTimer();return;}
+ var sec=sessionRemainSec();
+ els.forEach(function(e){e.textContent=fmtClock(sec);});
+ $("timerTitle").textContent="正在玩"+S.session.device+" · "+S.session.purpose;
+ $("timerBig").textContent=fmtClock(sec);
+ $("timerSub").textContent="共 "+S.session.totalMin+" 分钟 · 今日已用 "+S.usedToday+" / "+S.limit+" 分钟";
+ $("timerBar").style.width=(S.session.totalMin?sec/(S.session.totalMin*60)*100:0)+"%";
+ var warn=$("timerWarn");
+ if(sec<=60&&sec>0){warn.textContent="只剩 1 分钟，准备收尾啦";warn.classList.add("show");
+   if(!S.session.warned1){S.session.warned1=true;beep();save();}}
+ else if(sec<=300&&sec>0){warn.textContent="还剩 5 分钟，慢慢收尾";warn.classList.add("show");
+   if(!S.session.warned5){S.session.warned5=true;beep();save();}}
+ else warn.classList.remove("show");
+ if(sec<=0)endSession(true);
+}
+setInterval(function(){if(S.session)updateTimerUI();},500);
+/* fg/bg tracking */
+var lastTick=Date.now(),pageStart=Date.now();
+setInterval(function(){var now=Date.now(),d=(now-lastTick)/1000;lastTick=now;
+ if(document.hidden)S.bgSec+=d;else{S.fgSec+=d;S.lastActive=dstr()+" "+tstr();}
+ if(Math.random()<.1)save();},1000);
+document.addEventListener("visibilitychange",function(){lastTick=Date.now();save();});
+window.addEventListener("beforeunload",save);
 
-/* ---------- actions ---------- */
-function checkin(id){
- var t=findTask(id);if(!t||S.taskState[id])return;
- S.taskState[id]="pending";
- S.pending.push({id:uid(),kind:"task",taskId:id,name:t.name,min:t.min,stars:t.stars});
- save();render();toast("打卡成功，等家长确认就能到账");
+function openEye(){
+ sheetState={eye:20};
+ showSheet('<h2>护眼小站</h2><p class="hint">看屏幕 20 分钟，望向 6 米外 20 秒。跟着倒计时一起做：</p>'+
+ '<div style="font-size:56px;font-weight:800;text-align:center" id="eyeBig">20</div>'+
+ '<p class="hint" style="text-align:center">秒 · 眨眨眼，看看远处</p>'+
+ '<div class="form-actions"><button class="btn soft" type="button" data-act="closeSheet">关闭</button>'+
+ '<button class="btn" type="button" data-act="eyeStart">开始 20 秒</button></div>');
 }
-function approveOne(id){
- if(id==="__play"){
-   if(S.playReq&&S.playReq.status==="pending"){S.playReq.status="approved";toast("已批准，孩子点「开始玩」计时");}
- }else{
-   var i=S.pending.findIndex(function(p){return p.id===id;});
-   if(i<0)return;var p=S.pending.splice(i,1)[0];
-   if(p.kind==="task"){S.taskState[p.taskId]="done";S.balance+=p.min;S.stars+=p.stars;
-     S.earnedToday+=p.min;S.tasksDoneToday++;toast("已到账 +"+p.min+" 分钟 · ★"+p.stars);}
-   else if(p.kind==="wish"){toast("愿望已确认，记得兑现哦");}
+function openLedger(){
+ var sum=S.ledger.reduce(function(s,l){return s+l.min;},0);
+ var rows=S.ledger.length?S.ledger.slice(0,40).map(function(l){
+  return '<div class="rowitem"><div class="grow"><div class="name">'+esc(l.kind)+'</div><div class="sub">'+esc(l.date)+' '+esc(l.time)+(l.note?" · "+esc(l.note):"")+'</div></div>'+
+  '<b style="color:'+(l.min>=0?"var(--pri-d)":"var(--red)")+'">'+(l.min>0?"+":"")+l.min+' 分钟'+(l.stars?" · ★"+(l.stars>0?"+":"")+l.stars:"")+'</b></div>';}).join("")
+  :'<div class="empty">暂无流水。</div>';
+ showSheet('<h2>时间流水对账</h2><p class="hint">钱包余额 '+S.balance+' 分钟 · 流水合计 '+sum+' 分钟 · '+(sum===S.balance?"账目一致":"差额为结转/迁移调整")+' · 星星 ★'+S.stars+'</p>'+rows+
+ '<div class="form-actions"><button class="btn" type="button" data-act="closeSheet">知道了</button></div>');
+}
+function openTaskDetail(id){
+ var t=findTask(id);if(!t)return;
+ var preview=S.viewAge!==S.age&&TASK_BANK[S.viewAge].indexOf(t)>=0;
+ var st=S.taskState[id];
+ sheetState={taskId:id,photo:""};
+ showSheet('<h2>'+esc(t.name)+'</h2><p class="hint">'+esc(t.sub||"")+'</p>'+
+ '<div class="kv"><span>类别</span><b>'+(t.cat?CAT[t.cat].name:"自定义任务")+'</b></div>'+
+ '<div class="kv"><span>奖励</span><b>'+(t.min>0?"+"+t.min+" 分钟":"只给星星")+' · ★'+t.stars+'</b></div>'+
+ (t.cat==="house"?'<div class="kv"><span>家务计奖</span><b>每天最多 2 次，今日已 '+S.houseToday+' 次</b></div>':"")+
+ '<div class="kv"><span>审核</span><b>'+(S.autoSmall&&t.min>0&&t.min<=S.autoSmallMin?"小额自动放行 + 家长抽查":"家长确认后到账")+'</b></div>'+
+ (preview?'<div class="banner amber"><div class="grow">这是 '+S.viewAge+' 岁档预览，正式套用后才能领取。</div></div>':
+  st==="done"?'<div class="banner green"><div class="grow">今天已完成并到账，明天可以再做。</div></div>':
+  st==="pending"?'<div class="banner amber"><div class="grow">已提交，等家长确认。</div></div>':
+  '<label class="f" for="taskNote">一句话打卡（做了什么）</label><input type="text" id="taskNote" maxlength="60" placeholder="例如：读完了第 3 章，讲给妈妈听了">'+
+  '<label class="f" for="taskPhoto">拍照打卡（可选，和一句话二选一即可）</label>'+
+  '<input type="file" id="taskPhoto" accept="image/*" capture="environment" style="width:100%">'+
+  '<div id="photoPreview" style="margin-top:10px"></div>')+
+ (preview||st==="done"||st==="pending"
+  ?'<div class="form-actions"><button class="btn" type="button" data-act="closeSheet">关闭</button></div>'
+  :sheetActions(st==="claimed"?"提交打卡":"领取并提交","submitTask","acc")));
+ var fi=$("taskPhoto");
+ if(fi)fi.addEventListener("change",function(){
+   var f=fi.files&&fi.files[0];if(!f)return;
+   var img=new Image(),url=URL.createObjectURL(f);
+   img.onload=function(){var c=document.createElement("canvas"),scale=Math.min(1,360/img.width);
+     c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+     sheetState.photo=c.toDataURL("image/jpeg",.72);URL.revokeObjectURL(url);
+     $("photoPreview").innerHTML='<img class="thumb" src="'+sheetState.photo+'" alt="打卡照片预览"> <span class="pill ok">照片已选好</span>';};
+   img.src=url;});
+}
+function submitTask(){
+ var t=findTask(sheetState.taskId);if(!t)return;
+ if(S.taskState[t.id]==="done"||S.taskState[t.id]==="pending"){toast("今天已经提交过，不能重复计奖");return;}
+ if(t.cat==="house"&&S.houseToday>=2){toast("家务今天已计奖 2 次，明天再来");anomaly("家务超次提交被拦下");save();return;}
+ var note=($("taskNote")?$("taskNote").value.trim():"");
+ if(!note&&!sheetState.photo){toast("写一句话或拍张照片再提交");return;}
+ if(t.cat==="house")S.houseToday++;
+ if(S.autoSmall&&t.min>0&&t.min<=S.autoSmallMin){
+   S.taskState[t.id]="done";grantTaskReward(t.name,t.min,t.stars,"小额自动放行");
+   if(S.spotCheck)S.spotList.unshift({id:uid(),taskId:t.id,name:t.name,min:t.min,stars:t.stars,note:note,date:dstr(),time:tstr()});
+   hideSheet();save();render();toast("小额自动放行，已到账 +"+t.min+" 分钟 · ★"+t.stars);return;
+ }
+ S.taskState[t.id]="pending";
+ S.pending.push({id:uid(),kind:"task",taskId:t.id,name:t.name,min:t.min,stars:t.stars,note:note,photo:sheetState.photo||"",cat:t.cat||""});
+ hideSheet();save();render();toast("打卡提交成功，等家长确认到账");
+}
+function openPin(next){
+ pinBuf="";pinNext=next||null;drawPin();
+}
+function drawPin(){
+ var dots="";for(var i=0;i<4;i++)dots+='<i class="'+(i<pinBuf.length?"on":"")+'"></i>';
+ showSheet('<h2 style="text-align:center">家长验证</h2><p class="hint" style="text-align:center">输入 4 位家长 PIN 进入家长端<br>默认 PIN：<b>1234</b>（可在家长端设置修改）</p>'+
+ '<div class="pin-dots">'+dots+'</div><div class="pin-pad">'+
+ [1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-act="pinKey" data-v="'+n+'">'+n+'</button>';}).join("")+
+ '<button type="button" data-act="closeSheet" style="font-size:15px">取消</button>'+
+ '<button type="button" data-act="pinKey" data-v="0">0</button>'+
+ '<button type="button" data-act="pinKey" data-v="del" style="font-size:16px">删除</button></div>');
+}
+</script>
+<script>
+"use strict";
+/* ===== games ===== */
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function startGame(id){
+ var g=GAMES.filter(function(x){return x.id===id;})[0];if(!g)return;
+ if(!S.gamesOn||S.tasksDoneToday<=0||S.games.plays>=S.gameDailyCap){toast("小游戏未解锁或今日次数用完");return;}
+ S.games.plays++;save();
+ gameState={g:g,score:0};
+ if(g.engine==="memory"){var icons=shuffle(["🍎","🐶","🌙","🚗","🌸","⚽"]);gameState.cards=shuffle(icons.concat(icons));
+   gameState.open=[],gameState.done=[];}
+ else if(g.engine==="spot"){gameState.round=0;newSpot();}
+ else if(g.engine==="puzzle"){gameState.tiles=shuffle([1,2,3,4,5,6,7,8,0]);
+   if(!solvable(gameState.tiles)){var t=gameState.tiles[0];gameState.tiles[0]=gameState.tiles[1];gameState.tiles[1]=t;}
+   gameState.moves=0;}
+ else if(g.engine==="quiz"){gameState.qs=makeQuiz(g.bank);gameState.i=0;gameState.right=0;}
+ else if(g.engine==="maze"){gameState.pos=[0,0];gameState.steps=0;
+   gameState.walls={"1,1":1,"2,1":1,"2,3":1,"3,3":1,"4,3":1,"4,5":1,"5,5":1,"1,4":1,"3,0":1,"5,1":1,"6,3":1};}
+ else if(g.engine==="sort"){gameState.items=shuffle([
+   {t:"把大象放进冰箱：打开冰箱门",o:1},{t:"把大象放进冰箱：把大象放进去",o:2},{t:"把大象放进冰箱：关上冰箱门",o:3},
+   {t:"写程序前：先想清楚要做什么",o:1},{t:"写程序时：按顺序写下积木",o:2},{t:"写程序后：运行检查有没有错",o:3}]);
+   gameState.picked=[];}
+ else if(g.engine==="nim"){gameState.stones=13;gameState.turn="你先取 1—3 颗，拿到最后一颗获胜";}
+ else if(g.engine==="matrix"){gameState.round=0;gameState.phase="show";newMatrix();}
+ else if(g.engine==="react"){gameState.phase="idle";gameState.best=0;}
+ drawGame();render();
+}
+function solvable(a){var inv=0,b=a.filter(function(x){return x>0;});
+ for(var i=0;i<b.length;i++)for(var j=i+1;j<b.length;j++)if(b[i]>b[j])inv++;return inv%2===0;}
+function newSpot(){var sets=[["🍎","🍐"],["🐶","🐱"],["⭐","🌟"],["🚗","🚙"],["🌸","🌺"]];
+ var s=sets[gameState.round%sets.length];gameState.base=s[0];gameState.diff=s[1];
+ gameState.cells=[];for(var i=0;i<12;i++)gameState.cells.push(s[0]);
+ gameState.target=Math.floor(Math.random()*12);gameState.cells[gameState.target]=s[1];}
+function makeQuiz(bank){
+ if(bank==="math"){var qs=[];for(var i=0;i<5;i++){var a=3+Math.floor(Math.random()*20),b=2+Math.floor(Math.random()*15);
+   var op=i%2===0?"+":"×",ans=op==="+"?a+b:a*b;
+   qs.push([a+" "+op+" "+b+" = ?",shuffle([String(ans),String(ans+2),String(Math.max(0,ans-3))]),String(ans)]);}return qs;}
+ return shuffle(QUIZ[bank]).map(function(q){return[q[0],shuffle(q[1]),q[2]];});
+}
+function newMatrix(){var cells=[];for(var i=0;i<16;i++)cells.push(i);
+ gameState.lit=shuffle(cells).slice(0,4+gameState.round);gameState.picked=[];gameState.phase="show";
+ setTimeout(function(){if(gameState&&gameState.g.engine==="matrix"&&gameState.phase==="show"){gameState.phase="pick";drawGame();}},2200);}
+function gameWin(msg){
+ var g=gameState.g;S.games.wins++;S.stars+=g.stars;S.totalStars+=g.stars;
+ addLedger("闯关奖励",0,g.stars,g.name);awardBadge("game");checkBadges();save();
+ showSheet('<h2>闯关成功！</h2><p class="hint">'+esc(msg||"太棒了")+'<br>奖励 ★'+g.stars+' 星星（不给玩手机分钟）。今日已玩 '+S.games.plays+' / '+S.gameDailyCap+' 次。</p>'+
+ '<div class="form-actions"><button class="btn soft" type="button" data-act="closeSheet">回游戏列表</button>'+
+ '<button class="btn" type="button" data-act="tabClose" data-v="grow">看我的徽章</button></div>');
+ gameState=null;render();
+}
+function gameFail(msg){
+ showSheet('<h2>差一点点</h2><p class="hint">'+esc(msg)+' 今日已玩 '+S.games.plays+' / '+S.gameDailyCap+' 次。</p>'+
+ '<div class="form-actions"><button class="btn" type="button" data-act="closeSheet">知道了</button></div>');
+ gameState=null;render();
+}
+function drawGame(){
+ if(!gameState)return;var g=gameState.g,h='<h2>'+esc(g.name)+'</h2>';
+ if(g.engine==="memory"){
+  h+='<p class="hint">翻开两张一样的图案配对成功，全部配对就通关。已配对 '+gameState.done.length/2+' / 6 对。</p><div class="game-grid" style="grid-template-columns:repeat(4,1fr)">'+
+  gameState.cards.map(function(c,i){var open=gameState.open.indexOf(i)>=0||gameState.done.indexOf(i)>=0;
+   return '<button type="button" class="gcell'+(gameState.done.indexOf(i)>=0?" done":open?" open":"")+'" data-act="gMemory" data-v="'+i+'">'+(open?c:"？")+'</button>';}).join("")+'</div>';
+ }else if(g.engine==="spot"){
+  h+='<p class="hint">第 '+(gameState.round+1)+' / 3 轮：找出不一样的那个图案。</p><div class="game-grid">'+
+  gameState.cells.map(function(c,i){return '<button type="button" class="gcell" data-act="gSpot" data-v="'+i+'">'+c+'</button>';}).join("")+'</div>';
+ }else if(g.engine==="puzzle"){
+  h+='<p class="hint">点空格旁边的数字滑动，把 1—8 按顺序排好。已移动 '+gameState.moves+' 步。</p><div class="game-grid" style="grid-template-columns:repeat(3,1fr);max-width:300px;margin-left:auto;margin-right:auto">'+
+  gameState.tiles.map(function(t,i){return '<button type="button" class="gcell'+(t===0?"":" open")+'" data-act="gPuzzle" data-v="'+i+'" style="font-size:26px;font-weight:800;color:var(--pri-d)">'+(t||"")+'</button>';}).join("")+'</div>';
+ }else if(g.engine==="quiz"){
+  var q=gameState.qs[gameState.i];
+  h+='<p class="hint">第 '+(gameState.i+1)+' / '+gameState.qs.length+' 题 · 已答对 '+gameState.right+' 题</p>'+
+  '<div style="font-size:24px;font-weight:800;text-align:center;padding:14px 0">'+esc(q[0])+'</div>'+
+  q[1].map(function(o){return '<button type="button" class="opt" data-act="gQuiz" data-v="'+esc(o)+'">'+esc(o)+'</button>';}).join("");
+ }else if(g.engine==="maze"){
+  h+='<p class="hint">用方向键把小芽送到旗子处，避开深色墙壁。已走 '+gameState.steps+' 步。</p><div class="maze">';
+  for(var r=0;r<7;r++)for(var c=0;c<7;c++){
+   var key=r+","+c,cls=gameState.walls[key]?"wall":(r===6&&c===6?"goal":"");
+   var content=(gameState.pos[0]===r&&gameState.pos[1]===c)?"🌱":(r===6&&c===6?"🚩":"");
+   h+='<div class="'+cls+'">'+content+'</div>';}
+  h+='</div><div class="dpad"><span></span><button type="button" data-act="gMaze" data-v="up">↑</button><span></span>'+
+  '<button type="button" data-act="gMaze" data-v="left">←</button><button type="button" data-act="gMaze" data-v="down">↓</button>'+
+  '<button type="button" data-act="gMaze" data-v="right">→</button></div>';
+ }else if(g.engine==="sort"){
+  h+='<p class="hint">按顺序点选步骤：先选第 1 步，再选第 2 步……两组事情交错在一起，想想哪一步该先做。已选 '+gameState.picked.length+' / 6。</p>'+
+  gameState.items.map(function(it,i){var picked=gameState.picked.indexOf(i);
+   return '<button type="button" class="sortitem" style="width:100%;text-align:left" data-act="gSort" data-v="'+i+'" '+(picked>=0?"disabled":"")+'>'+
+   '<span class="n">'+(picked>=0?picked+1:"?")+'</span><span>'+esc(it.t)+'</span></button>';}).join("")+
+  '<div class="form-actions"><button class="btn soft" type="button" data-act="gSortReset">重新排序</button>'+
+  '<button class="btn" type="button" data-act="gSortCheck" '+(gameState.picked.length===6?"":"disabled")+'>检查顺序</button></div>';
+ }else if(g.engine==="nim"){
+  h+='<p class="hint">'+esc(gameState.turn)+'。桌上还剩 <b>'+gameState.stones+'</b> 颗石子。</p>'+
+  '<div style="font-size:34px;text-align:center;letter-spacing:4px;padding:12px 0">'+Array(gameState.stones+1).join("●")+'</div>'+
+  '<div class="chips" style="justify-content:center">'+[1,2,3].map(function(n){
+   return '<button type="button" class="chip" data-act="gNim" data-v="'+n+'" '+(n>gameState.stones?"disabled":"")+'>取 '+n+' 颗</button>';}).join("")+'</div>';
+ }else if(g.engine==="matrix"){
+  h+='<p class="hint">第 '+(gameState.round+1)+' / 3 轮：'+(gameState.phase==="show"?"记住亮起的格子…":"点出刚才亮起的格子（已选 "+gameState.picked.length+" / "+gameState.lit.length+"）")+'</p>'+
+  '<div class="game-grid">'+Array.apply(null,{length:16}).map(function(_,i){
+   var lit=gameState.phase==="show"&&gameState.lit.indexOf(i)>=0;
+   var sel=gameState.picked.indexOf(i)>=0;
+   return '<button type="button" class="gcell'+(lit?" lit":"")+(sel?" sel":"")+'" data-act="gMatrix" data-v="'+i+'">'+(sel?"●":"")+'</button>';}).join("")+'</div>';
+ }else if(g.engine==="react"){
+  var cls=gameState.phase==="wait"?"wait":gameState.phase==="go"?"go":"";
+  var txt=gameState.phase==="idle"?"点这里开始，等变绿立刻点":gameState.phase==="wait"?"等绿色…不要提前点":gameState.phase==="go"?"点！":"";
+  h+='<p class="hint">专注反应：变绿后越快点越好，600 毫秒内通关。</p>'+
+  '<button type="button" class="react-pad '+cls+'" data-act="gReact">'+txt+'</button>';
+ }
+ h+='<div class="form-actions"><button class="btn soft" type="button" data-act="closeSheet">退出游戏</button></div>';
+ showSheet(h);
+}
+function gameAction(act,v){
+ if(!gameState)return;var g=gameState.g;
+ if(act==="gMemory"){var i=+v;if(gameState.done.indexOf(i)>=0||gameState.open.indexOf(i)>=0)return;
+  gameState.open.push(i);drawGame();
+  if(gameState.open.length===2){var a=gameState.open[0],b=gameState.open[1];
+   if(gameState.cards[a]===gameState.cards[b]){gameState.done.push(a,b);gameState.open=[];
+     if(gameState.done.length===12){gameWin("6 对图案全部配对成功，记忆力真棒！");return;}drawGame();}
+   else setTimeout(function(){if(gameState){gameState.open=[];drawGame();}},700);}}
+ else if(act==="gSpot"){if(+v===gameState.target){gameState.round++;
+   if(gameState.round>=3){gameWin("3 轮找不同全部找对，观察力满分！");return;}newSpot();drawGame();}
+  else toast("这个和大家一样，再仔细看看");}
+ else if(act==="gPuzzle"){var idx=+v,zero=gameState.tiles.indexOf(0);
+  var r1=Math.floor(idx/3),c1=idx%3,r0=Math.floor(zero/3),c0=zero%3;
+  if(Math.abs(r1-r0)+Math.abs(c1-c0)===1){gameState.tiles[zero]=gameState.tiles[idx];gameState.tiles[idx]=0;gameState.moves++;
+   if(gameState.tiles.join(",")==="1,2,3,4,5,6,7,8,0"){gameWin("拼图完成，一共移动 "+gameState.moves+" 步！");return;}drawGame();}}
+ else if(act==="gQuiz"){var q=gameState.qs[gameState.i];
+  if(v===q[2])gameState.right++;
+  gameState.i++;
+  if(gameState.i>=gameState.qs.length){
+   if(gameState.right>=Math.ceil(gameState.qs.length*.6))gameWin("答对 "+gameState.right+" / "+gameState.qs.length+" 题，闯关成功！");
+   else gameFail("答对 "+gameState.right+" / "+gameState.qs.length+" 题，再练练就能通关。");return;}
+  drawGame();}
+ else if(act==="gMaze"){var p=gameState.pos.slice();
+  if(v==="up")p[0]--;if(v==="down")p[0]++;if(v==="left")p[1]--;if(v==="right")p[1]++;
+  if(p[0]<0||p[0]>6||p[1]<0||p[1]>6||gameState.walls[p[0]+","+p[1]]){toast("前面是墙，换条路");return;}
+  gameState.pos=p;gameState.steps++;
+  if(p[0]===6&&p[1]===6){gameWin("走出迷宫到达旗子，一共 "+gameState.steps+" 步！");return;}drawGame();}
+ else if(act==="gSort"){gameState.picked.push(+v);drawGame();}
+ else if(act==="gSortReset"){gameState.picked=[];drawGame();}
+ else if(act==="gSortCheck"){
+  var seq=gameState.picked.map(function(i){return gameState.items[i];});
+  var ok=true,counts={};
+  seq.forEach(function(it){var grp=it.t.split("：")[0];counts[grp]=(counts[grp]||0)+1;
+    if(it.o!==counts[grp])ok=false;});
+  if(ok)gameWin("步骤顺序完全正确，这就是编程思维！");
+  else{toast("顺序还不对，想想每件事的第一步");gameState.picked=[];drawGame();}}
+ else if(act==="gNim"){var n=+v;gameState.stones-=n;
+  if(gameState.stones<=0){gameWin("你拿到了最后一颗石子，策略获胜！");return;}
+  var take=gameState.stones%4===0?(1+Math.floor(Math.random()*3)):gameState.stones%4;
+  take=Math.min(take,gameState.stones);gameState.stones-=take;
+  if(gameState.stones<=0){gameFail("电脑拿到了最后一颗。提示：让剩下的石子是 4 的倍数就能赢。");return;}
+  gameState.turn="电脑取了 "+take+" 颗，轮到你";drawGame();}
+ else if(act==="gMatrix"){if(gameState.phase!=="pick")return;var cell=+v;
+  if(gameState.picked.indexOf(cell)>=0)return;gameState.picked.push(cell);
+  if(gameState.picked.length===gameState.lit.length){
+   var okM=gameState.picked.every(function(x){return gameState.lit.indexOf(x)>=0;});
+   if(okM){gameState.round++;if(gameState.round>=3){gameWin("3 轮记忆矩阵全部记对，专注力惊人！");return;}
+     newMatrix();drawGame();}
+   else gameFail("记错了几个格子，下一轮再试。");return;}
+  drawGame();}
+ else if(act==="gReact"){
+  if(gameState.phase==="idle"){gameState.phase="wait";drawGame();
+   gameState.timer=setTimeout(function(){if(gameState&&gameState.phase==="wait"){
+     gameState.phase="go";gameState.goAt=Date.now();drawGame();}},1200+Math.random()*2200);}
+  else if(gameState.phase==="wait"){clearTimeout(gameState.timer);gameFail("提前点了，要等变绿才行。");}
+  else if(gameState.phase==="go"){var ms=Date.now()-gameState.goAt;
+   if(ms<=600)gameWin("反应速度 "+ms+" 毫秒，快如闪电！");
+   else gameFail("反应速度 "+ms+" 毫秒，600 毫秒内就能通关，再试一次。");}}
+}
+</script>
+<script>
+"use strict";
+/* ===== actions ===== */
+function approveItem(id,adjMin){
+ if(id==="__play"){if(S.playReq&&S.playReq.status==="pending"){
+   if(adjMin)S.playReq.min=adjMin;S.playReq.status="approved";toast("已批准 "+S.playReq.min+" 分钟，孩子点开始计时");}}
+ else if(id==="__together"){if(S.together.invite)confirmTogether(S.together.invite.id,adjMin,true);}
+ else{var i=S.pending.findIndex(function(p){return p.id===id;});if(i<0)return;
+  var p=S.pending.splice(i,1)[0];
+  if(p.kind==="task"){var min=adjMin!=null?adjMin:p.min;S.taskState[p.taskId]="done";
+    grantTaskReward(p.name,min,p.stars,"家长审核通过");toast("已到账 +"+min+" 分钟 · ★"+p.stars);}
+  else if(p.kind==="wish"){var w=S.wishes.filter(function(x){return x.id===p.wishId;})[0];
+    if(w)w.status="redeemed";awardBadge("wish");addLedger("愿望兑换",0,0,p.name);toast("愿望已确认，记得兑现");}
  }
  save();render();
 }
-function rejectOne(id){
- if(id==="__play"){if(S.playReq)S.playReq.status="rejected";}
- else{
-   var i=S.pending.findIndex(function(p){return p.id===id;});
-   if(i<0)return;var p=S.pending.splice(i,1)[0];
-   if(p.kind==="task")delete S.taskState[p.taskId];
-   if(p.kind==="wish")S.stars+=p.stars; /* 退回星星 */
+function rejectItem(id,reason){
+ if(id==="__play"){if(S.playReq){S.playReq.status="rejected";S.playReq.reason=reason;}}
+ else if(id==="__together"){S.together.invite=null;toast("已婉拒陪同邀请");}
+ else{var i=S.pending.findIndex(function(p){return p.id===id;});if(i<0)return;
+  var p=S.pending.splice(i,1)[0];
+  if(p.kind==="task"){delete S.taskState[p.taskId];
+    if(p.cat==="house")S.houseToday=Math.max(0,S.houseToday-1);
+    S.praiseCards.unshift({id:uid(),date:dstr(),time:tstr(),text:"任务「"+p.name+"」被打回："+reason+"。再试一次，你可以的！"});
+    anomaly("任务被打回："+p.name+"（"+reason+"）");}
+  if(p.kind==="wish"){S.stars+=p.stars;addLedger("愿望打回退星",0,p.stars,p.name);}
  }
- save();render();toast("已处理");
+ save();render();toast("已打回："+reason);
 }
-function bindDynamic(){
- Array.prototype.forEach.call(document.querySelectorAll("[data-checkin]"),function(b){
-   b.onclick=function(){checkin(b.getAttribute("data-checkin"));};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-approve]"),function(b){
-   b.onclick=function(){approveOne(b.getAttribute("data-approve"));};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-reject]"),function(b){
-   b.onclick=function(){rejectOne(b.getAttribute("data-reject"));};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-wish-edit]"),function(b){
-   b.onclick=function(){startEditWish(b.getAttribute("data-wish-edit"));};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-wish-del]"),function(b){
-   b.onclick=function(){
-     S.wishes=S.wishes.filter(function(w){return w.id!==b.getAttribute("data-wish-del");});
-     if(editingWish===b.getAttribute("data-wish-del"))cancelEditWish();
-     save();render();toast("愿望已删除");};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-wish-redeem]"),function(b){
-   b.onclick=function(){redeemWish(b.getAttribute("data-wish-redeem"));};});
- Array.prototype.forEach.call(document.querySelectorAll("[data-ct-del]"),function(b){
-   b.onclick=function(){
-     S.customTasks=S.customTasks.filter(function(t){return t.id!==b.getAttribute("data-ct-del");});
-     save();render();toast("任务已删除");};});
- var rc=$("reqCancel");if(rc)rc.onclick=function(){S.playReq=null;save();render();toast("申请已撤销");};
- var rd=$("reqDismiss");if(rd)rd.onclick=function(){S.playReq=null;save();render();};
- var rs=$("reqStart");if(rs)rs.onclick=startSession;
- var at=$("alertTimer");if(at)at.onclick=function(){showSheet("timerOverlay");};
+function confirmTogether(id,adjMin,fromReview){
+ var t=TOGETHER.filter(function(x){return x.id===id;})[0];if(!t)return;
+ var want=adjMin!=null?adjMin:t.min;
+ var room=Math.max(0,60-S.together.earnedMin);
+ var min=Math.min(want,room);
+ S.together.count++;S.together.earnedMin+=min;S.together.invite=null;
+ grantTaskReward(t.name,min,t.stars,"家长陪同");
+ awardBadge("together");if(S.together.count>=3)awardBadge("together3");
+ S.praiseCards.unshift({id:uid(),date:dstr(),time:tstr(),text:"和家长一起完成了「"+t.name+"」，这段时间最珍贵。"});
+ save();render();
+ toast(min<want?"本周陪同计奖已达 60 分钟上限，本次 +"+min+" 分钟 · ★"+t.stars:"陪同完成 +"+min+" 分钟 · ★"+t.stars+" · 亲子徽章");
 }
-function redeemWish(id){
- var w=S.wishes.find(function(x){return x.id===id;});
- if(!w||S.stars<w.stars)return;
- S.stars-=w.stars;
- S.pending.push({id:uid(),kind:"wish",name:w.name,stars:w.stars});
- save();render();toast("兑换成功，等家长确认兑现");
+function download(name,content,type){var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function copyText(text,msg){
+ function done(){toast(msg);}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){fallback();});
+ else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");done();}catch(e){toast("复制失败，请长按手动复制");}ta.remove();}
 }
-function startEditWish(id){
- var w=S.wishes.find(function(x){return x.id===id;});if(!w)return;
- editingWish=id;$("wishName").value=w.name;$("wishStars").value=w.stars;$("wishNote").value=w.note||"";
- $("wishFormTitle").innerHTML=icon("i-pen")+"编辑愿望";
- $("wishSave").textContent="保存修改";$("wishCancel").style.display="";
- $("wishName").focus();window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
-}
-function cancelEditWish(){
- editingWish=null;$("wishName").value="";$("wishStars").value=20;$("wishNote").value="";
- $("wishFormTitle").innerHTML=icon("i-plus")+"写一个新愿望";
- $("wishSave").textContent="保存愿望";$("wishCancel").style.display="none";
-}
-
-/* ---------- play session / timer ---------- */
-function startSession(){
- if(!S.playReq||S.playReq.status!=="approved")return;
- var req=S.playReq;
- if(S.balance<req.min){toast("钱包分钟不够，先做任务赚时间");return;}
- if(S.usedToday+req.min>S.limit){toast("会超过今日上限，换个短一点的时长");return;}
- S.balance-=req.min;S.usedToday+=req.min;
- var now=new Date();
- S.session={device:req.device,purpose:req.purpose,plannedMin:req.min,
-   startTs:Date.now(),endTs:Date.now()+req.min*60000,
-   date:todayStr(),time:String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")};
- S.playReq=null;save();render();showSheet("timerOverlay");tickTimer();
- toast("开始计时，玩得开心");
-}
-function endSession(finished){
- if(!S.session)return;
- var s=S.session,now=Date.now();
- var elapsedMin=Math.max(1,Math.round((Math.min(now,s.endTs)-s.startTs)/60000));
- if(finished)elapsedMin=s.plannedMin;
- var refund=Math.max(0,s.plannedMin-elapsedMin);
- if(refund>0){S.balance+=refund;S.usedToday=Math.max(0,S.usedToday-refund);}
- S.usage.unshift({id:uid(),device:s.device,purpose:s.purpose,plannedMin:s.plannedMin,
-   actualMin:elapsedMin,date:s.date,time:s.time,manual:false});
- S.session=null;save();render();hideSheet("timerOverlay");
- toast(finished?"时间到啦，护眼休息一下":("已结束，退回 "+refund+" 分钟到钱包"));
- if(finished)showSheet("eyeOverlay");
-}
-function tickTimer(){
- if(!S.session)return;
- var remain=(S.session.endTs-Date.now())/1000;
- if(remain<=0){endSession(true);return;}
- $("timerBig").textContent=fmtClock(remain);
- $("timerTitle").textContent="正在玩"+S.session.device+" · "+S.session.purpose;
- $("timerSub").textContent="共 "+S.session.plannedMin+" 分钟 · 已用 "+fmtDur(S.session.plannedMin*60-remain);
- $("timerBar").style.width=Math.max(0,remain/(S.session.plannedMin*60)*100)+"%";
- var ar=$("alertRemain");if(ar)ar.textContent=fmtClock(remain);
-}
-setInterval(function(){if(S.session)tickTimer();},500);
-/* page stay time */
-setInterval(function(){
- if(document.visibilityState==="visible"){
-   rolloverDay();S.pageSecToday+=5;save();
-   var el=$("pageTimeStat");if(el)el.textContent=fmtDur(S.pageSecToday);
- }
-},5000);
-
-/* ---------- sheets & chips ---------- */
-function showSheet(id){$(id).classList.add("show");}
-function hideSheet(id){$(id).classList.remove("show");}
-Array.prototype.forEach.call(document.querySelectorAll("[data-close]"),function(b){
- b.onclick=function(){hideSheet(b.getAttribute("data-close"));};});
-Array.prototype.forEach.call(document.querySelectorAll(".overlay"),function(o){
- o.addEventListener("click",function(e){if(e.target===o)o.classList.remove("show");});});
-function chipGroup(id){
- var box=$(id);
- box.addEventListener("click",function(e){
-   var b=e.target.closest(".chip");if(!b)return;
-   Array.prototype.forEach.call(box.children,function(c){c.classList.remove("on");});
-   b.classList.add("on");
- });
- return function(){var on=box.querySelector(".chip.on");return on?on.getAttribute("data-v"):null;};
-}
-var getPlayDevice=chipGroup("playDevice"),getPlayMin=chipGroup("playMin"),
-    getPlayPurpose=chipGroup("playPurpose"),getManualDevice=chipGroup("manualDevice");
-/* preselect detected device */
-Array.prototype.forEach.call($("playDevice").children,function(c){
- c.classList.toggle("on",c.getAttribute("data-v")===DEV.type);});
-
-/* ---------- navigation ---------- */
-function gotoTab(tab){
- if(tab==="parent"&&!parentMode){openPin();return;}
- currentTab=tab;
- ["home","tasks","wishes","parent","mine"].forEach(function(t){
-   $("page-"+t).classList.toggle("on",t===tab);});
- Array.prototype.forEach.call($("tabBar").children,function(b){
-   b.classList.toggle("on",b.getAttribute("data-tab")===tab);});
- window.scrollTo(0,0);render();
-}
-$("tabBar").addEventListener("click",function(e){
- var b=e.target.closest("[data-tab]");if(b)gotoTab(b.getAttribute("data-tab"));});
-Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"),function(b){
- b.onclick=function(){gotoTab(b.getAttribute("data-goto"));};});
-
-/* ---------- PIN ---------- */
-var pinBuf="";
-function openPin(){pinBuf="";drawPin();showSheet("pinOverlay");}
-function drawPin(){
- Array.prototype.forEach.call($("pinDots").children,function(d,i){
-   d.classList.toggle("on",i<pinBuf.length);});
-}
-$("pinPad").addEventListener("click",function(e){
- var b=e.target.closest("[data-k]");if(!b)return;
- var k=b.getAttribute("data-k");
- if(k==="cancel"){hideSheet("pinOverlay");return;}
- if(k==="del"){pinBuf=pinBuf.slice(0,-1);drawPin();return;}
- if(pinBuf.length>=4)return;
- pinBuf+=k;drawPin();
- if(pinBuf.length===4){
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-act]");if(!b)return;
+ var act=b.getAttribute("data-act"),v=b.getAttribute("data-v");
+ if(act.indexOf("g")===0&&gameState&&["gMemory","gSpot","gPuzzle","gQuiz","gMaze","gSort","gSortReset","gSortCheck","gNim","gMatrix","gReact"].indexOf(act)>=0){gameAction(act,v);return;}
+ switch(act){
+ case "tab":tab=v;render();window.scrollTo(0,0);break;
+ case "tabClose":hideSheet();tab=v;render();break;
+ case "closeSheet":hideSheet();break;
+ case "viewAge":S.viewAge=v;save();render();break;
+ case "applyAge":openPin(function(){S.age=S.viewAge;save();render();toast("已正式套用 "+S.age+" 岁档");});break;
+ case "interest":var ii=S.interests.indexOf(v);
+   if(ii>=0)S.interests.splice(ii,1);else S.interests.push(v);save();render();break;
+ case "claim":if(!S.taskState[v]){S.taskState[v]="claimed";save();render();toast("任务已领取，做完点提交打卡");}break;
+ case "taskDetail":openTaskDetail(v);break;
+ case "submitTask":submitTask();break;
+ case "openPlay":openPlay();break;
+ case "playPick":sheetState[b.getAttribute("data-k")]=b.getAttribute("data-k")==="min"?+v:v;drawPlay();break;
+ case "playStep":sheetState.min=Math.max(10,Math.min(S.singleLimit,sheetState.min+(+v)));drawPlay();break;
+ case "playSubmit":submitPlay();break;
+ case "reqCancel":S.playReq=null;save();render();toast("申请已撤销");break;
+ case "reqDismiss":S.playReq=null;save();render();break;
+ case "reqStart":startSession();break;
+ case "showTimer":showTimer();break;
+ case "eye":openEye();break;
+ case "eyeStart":var n=20;b.disabled=true;var iv=setInterval(function(){n--;
+   var el=$("eyeBig");if(!el){clearInterval(iv);return;}el.textContent=n;
+   if(n<=0){clearInterval(iv);el.textContent="好";toast("护眼完成，眼睛放松啦");}},1000);break;
+ case "openLedger":openLedger();break;
+ case "inviteTogether":var tg=TOGETHER.filter(function(x){return x.id===v;})[0];
+   S.together.invite={id:tg.id,name:tg.name,min:tg.min,stars:tg.stars};save();render();
+   toast("已邀请家长，等家长在家长端确认");break;
+ case "confirmTogether":confirmTogether(v);break;
+ case "playGame":startGame(v);break;
+ case "wishEdit":editingWish=v;tab="wishes";render();window.scrollTo(0,document.body.scrollHeight);break;
+ case "wishCancel":editingWish=null;render();break;
+ case "wishSave":var wn=$("wishName").value.trim(),ws=Math.max(1,+$("wishStars").value||20),wno=$("wishNote").value.trim();
+   if(!wn){toast("先写愿望名称");break;}
+   if(editingWish){var ew=S.wishes.filter(function(w){return w.id===editingWish;})[0];
+     if(ew){ew.name=wn;ew.stars=ws;ew.note=wno;}editingWish=null;toast("愿望已保存");}
+   else{S.wishes.unshift({id:uid(),name:wn,stars:ws,note:wno,status:"draft",by:"child"});
+     toast("愿望已保存，等家长定价上架");}
+   save();render();break;
+ case "wishDel":S.wishes=S.wishes.filter(function(w){return w.id!==v;});
+   if(editingWish===v)editingWish=null;save();render();toast("愿望已删除");break;
+ case "wishRedeem":var rw=S.wishes.filter(function(w){return w.id===v;})[0];
+   if(!rw||rw.status!=="shelf"||S.stars<rw.stars)break;
+   S.stars-=rw.stars;addLedger("愿望兑换预扣",0,-rw.stars,rw.name);
+   S.pending.push({id:uid(),kind:"wish",wishId:rw.id,name:rw.name,stars:rw.stars});
+   save();render();toast("已提交兑换，等家长确认兑现");break;
+ case "wishShelf":var sw1=S.wishes.filter(function(w){return w.id===v;})[0];if(sw1)sw1.status="shelf";save();render();toast("愿望已上架");break;
+ case "wishUnshelf":var sw2=S.wishes.filter(function(w){return w.id===v;})[0];if(sw2)sw2.status="draft";save();render();break;
+ case "wishPrice":var pw=S.wishes.filter(function(w){return w.id===v;})[0];if(!pw)break;
+   sheetState={wishId:v};
+   showSheet('<h2>定价 / 编辑愿望</h2><label class="f" for="wpName">名称</label><input type="text" id="wpName" maxlength="40" value="'+esc(pw.name)+'">'+
+   '<label class="f" for="wpStars">星星价格</label><input type="number" id="wpStars" min="1" max="999" value="'+pw.stars+'" inputmode="numeric">'+
+   '<label class="f" for="wpNote">备注</label><input type="text" id="wpNote" maxlength="60" value="'+esc(pw.note||"")+'">'+
+   sheetActions("保存并上架","wishPriceSave"));break;
+ case "wishPriceSave":var pw2=S.wishes.filter(function(w){return w.id===sheetState.wishId;})[0];
+   if(pw2){pw2.name=$("wpName").value.trim()||pw2.name;pw2.stars=Math.max(1,+$("wpStars").value||pw2.stars);
+     pw2.note=$("wpNote").value.trim();pw2.status="shelf";}
+   hideSheet();save();render();toast("愿望已定价上架");break;
+ case "parentWishAdd":var pn=$("pwName").value.trim();if(!pn){toast("先写愿望名称");break;}
+   S.wishes.unshift({id:uid(),name:pn,stars:Math.max(1,+$("pwStars").value||40),note:"",status:"shelf",by:"parent"});
+   save();render();toast("愿望已添加并上架");break;
+ case "lottery":if(S.stars<5)break;S.stars-=5;
+   var prize=LOTTERY[Math.floor(Math.random()*LOTTERY.length)];
+   var wheel=$("wheel");if(wheel){wheel.style.transform="rotate("+(720+Math.floor(Math.random()*360))+"deg)";}
    setTimeout(function(){
-     if(pinBuf===S.pin){parentMode=true;hideSheet("pinOverlay");fillSettings();gotoTab("parent");toast("已进入家长端");}
-     else{pinBuf="";drawPin();toast("PIN 不对，再试一次（测试版默认 1234）");}
-   },160);
+     if(prize.type==="stars"){S.stars+=5;S.totalStars+=5;}
+     if(prize.type==="theme")S.themeShards++;
+     if(prize.type==="praise")S.praiseCards.unshift({id:uid(),date:dstr(),time:tstr(),text:"抽奖抽中夸夸卡：你今天的表现值得大大的表扬！"});
+     S.lotteryLog.unshift({id:uid(),date:dstr(),time:tstr(),prize:prize.name});
+     addLedger("趣味抽奖",0,-5,prize.name);save();render();toast("抽中："+prize.name);},1500);
+   save();break;
+ case "challengePick":ensureChallenge();S.challenge.chosen=v;save();render();break;
+ case "challengeDone":if(S.challenge.done)break;S.challenge.done=true;
+   S.stars+=3;S.totalStars+=3;addLedger("每日挑战",0,3,S.challenge.chosen);bumpStreak();checkBadges();
+   save();render();toast("挑战完成 ★+3");break;
+ case "themeUse":S.theme=v;save();render();toast("主题已切换");break;
+ case "themeBuy":var th=THEMES.filter(function(t){return t.id===v;})[0];
+   if(!th||S.stars<th.cost)break;S.stars-=th.cost;S.unlockedThemes.push(th.id);S.theme=th.id;
+   addLedger("主题解锁",0,-th.cost,th.name);save();render();toast("已解锁并使用「"+th.name+"」");break;
+ /* parent */
+ case "approve":approveItem(v);break;
+ case "approveAll":var ids=pendingItems().map(function(it){return it.id;});
+   ids.forEach(function(id){approveItem(id);});toast("已批量通过 "+ids.length+" 项");break;
+ case "rejectAsk":sheetState={rejectId:v};
+   showSheet('<h2>打回并选择原因</h2><p class="hint">原因会告诉孩子，方便他下次做对。</p><div class="chips">'+
+   REJECT_REASONS.map(function(r){return '<button type="button" class="chip" data-act="rejectDo" data-v="'+esc(r)+'">'+esc(r)+'</button>';}).join("")+'</div>'+
+   '<div class="form-actions"><button class="btn soft" type="button" data-act="closeSheet">取消</button></div>');break;
+ case "rejectDo":hideSheet();rejectItem(sheetState.rejectId,v);break;
+ case "adjustMin":var cur=v==="__play"?(S.playReq?S.playReq.min:10):v==="__together"?(S.together.invite?S.together.invite.min:10):
+   (S.pending.filter(function(p){return p.id===v;})[0]||{}).min||10;
+   sheetState={adjustId:v,adjustMin:cur};
+   drawAdjust();break;
+ case "adjustStep":sheetState.adjustMin=Math.max(0,Math.min(60,sheetState.adjustMin+(+v)));drawAdjust();break;
+ case "adjustDo":hideSheet();approveItem(sheetState.adjustId,sheetState.adjustMin);break;
+ case "spotOk":S.spotList=S.spotList.filter(function(x){return x.id!==v;});save();render();toast("抽查确认无误");break;
+ case "spotRevoke":var sx=S.spotList.filter(function(x){return x.id===v;})[0];
+   if(sx){S.balance=Math.max(0,S.balance-sx.min);S.stars=Math.max(0,S.stars-sx.stars);
+     S.earnedToday=Math.max(0,S.earnedToday-sx.min);delete S.taskState[sx.taskId];
+     addLedger("抽查撤销扣回",-sx.min,-sx.stars,sx.name);
+     S.spotList=S.spotList.filter(function(x){return x.id!==v;});}
+   save();render();toast("已撤销扣回");break;
+ case "praiseSend":S.praiseCards.unshift({id:uid(),date:dstr(),time:tstr(),text:v});save();render();toast("夸夸卡已送到孩子端");break;
+ case "praiseCustomSend":var pc=$("praiseCustom").value.trim();if(!pc){toast("先写一句夸奖");break;}
+   S.praiseCards.unshift({id:uid(),date:dstr(),time:tstr(),text:pc});save();render();toast("夸夸卡已送到孩子端");break;
+ case "applyLib":var lib=LIBRARY.filter(function(l){return l.id===v;})[0];
+   if(lib&&S.libraryApplied.indexOf(v)<0){lib.tasks.forEach(function(t){
+     S.customTasks.push({id:uid(),name:t[0],sub:lib.name,min:t[1],stars:t[2],ch:t[0].slice(0,1)});});
+     S.libraryApplied.push(v);}save();render();toast("已套用「"+(lib?lib.name:"")+"」");break;
+ case "customEdit":editingCustom=v;render();window.scrollTo(0,0);break;
+ case "customCancel":editingCustom=null;render();break;
+ case "customSave":var cn=$("ctName").value.trim();if(!cn){toast("先写任务名称");break;}
+   var cdata={name:cn,sub:$("ctSub").value.trim(),min:Math.max(0,Math.min(60,+$("ctMin").value||0)),
+     stars:Math.max(0,+$("ctStars").value||0),ch:cn.slice(0,1)};
+   if(editingCustom){var ec=S.customTasks.filter(function(t){return t.id===editingCustom;})[0];
+     if(ec)Object.assign(ec,cdata);editingCustom=null;toast("任务已保存");}
+   else{S.customTasks.push(Object.assign({id:uid()},cdata));toast("任务已添加，孩子端可见");}
+   save();render();break;
+ case "customDel":S.customTasks=S.customTasks.filter(function(t){return t.id!==v;});
+   if(editingCustom===v)editingCustom=null;save();render();toast("任务已删除");break;
+ case "toggle":S[v]=!S[v];save();render();break;
+ case "toggleTogether":S.togetherOn=!S.togetherOn;save();render();break;
+ case "setAge":S.age=v;S.viewAge=v;save();render();toast("已正式套用 "+v+" 岁档");break;
+ case "chipPick":Array.prototype.forEach.call(b.parentNode.children,function(x){x.classList.toggle("on",x===b);});
+   sheetState.manualDevice=v;break;
+ case "manualAdd":var mm=+$("manualMin").value||0;if(mm<=0){toast("填一下分钟数");break;}
+   var mdev=sheetState.manualDevice||"手机",mapp=$("manualApp").value.trim()||"其他App";
+   S.manualOther.unshift({id:uid(),date:dstr(),device:mdev,app:mapp,min:mm});
+   S.usage.unshift({id:uid(),date:dstr(),time:tstr(),device:mdev,purpose:mapp,actualMin:mm,manual:true});
+   S.usedToday+=mm;
+   if(S.usedToday>S.limit)anomaly("今日用时超过上限（手动录入后 "+S.usedToday+" 分钟）");
+   save();render();toast("已录入 "+mdev+" "+mapp+" "+mm+" 分钟");break;
+ case "saveSettings":S.name=$("setName").value.trim()||S.name;
+   S.limit=Math.max(10,+$("setLimit").value||120);
+   S.singleLimit=Math.max(10,+$("setSingle").value||60);
+   S.banStart=$("setBanStart").value||"21:30";S.banEnd=$("setBanEnd").value||"07:00";
+   S.autoSmallMin=Math.max(0,+$("setAutoMin").value||0);
+   S.gameDailyCap=Math.max(0,+$("setGameCap").value||0);
+   var np=$("setPin").value.trim();
+   if(!/^\d{4}$/.test(np)){toast("PIN 必须是 4 位数字");break;}
+   S.pin=np;save();render();toast("设置已保存");break;
+ case "feedbackSave":S.feedback=$("feedback").value;save();toast("反馈已保存");break;
+ case "feedbackCopy":S.feedback=$("feedback").value;save();
+   copyText("成长时间银行测试反馈："+(S.feedback||"（未填写）"),"反馈已复制，粘贴发给我们就行");break;
+ case "exportHtml":download("成长时间银行-离线版.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html");toast("离线版已下载");break;
+ case "exportData":download("成长时间银行-数据备份.json",JSON.stringify(S,null,2),"application/json");toast("数据已导出");break;
+ case "importData":$("importFile").click();break;
+ case "resetAsk":showSheet('<h2>删除全部数据？</h2><p class="hint">钱包、任务、愿望、记录都会清空并恢复初始状态，不可恢复。建议先导出备份。</p>'+
+   sheetActions("确认删除重置","resetDo","danger"));break;
+ case "resetDo":var keepPin=S.pin;S=defaultState();S.pin=keepPin;editingWish=null;editingCustom=null;
+   hideSheet();save();tab="review";render();toast("已重置为初始状态");break;
+ case "pinKey":if(v==="del")pinBuf=pinBuf.slice(0,-1);
+   else if(pinBuf.length<4)pinBuf+=v;
+   if(pinBuf.length===4){
+     if(pinBuf===S.pin){hideSheet();var next=pinNext;pinNext=null;
+       if(next)next();else{parentMode=true;tab="review";render();toast("已进入家长端");}}
+     else{pinBuf="";drawPin();toast("PIN 不对，再试一次");}}
+   else drawPin();break;
  }
 });
-$("modeBtn").onclick=function(){
- if(parentMode){parentMode=false;gotoTab("home");toast("已回到孩子端");}
- else openPin();
-};
-
-/* ---------- home actions ---------- */
-$("playBtn").onclick=function(){
- if(S.session){showSheet("timerOverlay");tickTimer();return;}
- if(S.playReq&&S.playReq.status==="pending"){toast("已有申请在等家长批准");return;}
- if(S.playReq&&S.playReq.status==="approved"){startSession();return;}
- $("playHint").textContent="钱包 "+S.balance+" 分钟 · 今日还能玩 "+remainingToday()+" 分钟（上限 "+S.limit+" 分钟）"+
-   (inBan()?" · 现在是禁玩时段，家长可能不批准":"")+"。提交后请家长在家长端批准。";
- showSheet("playOverlay");
-};
-$("playSubmit").onclick=function(){
- var min=parseInt(getPlayMin(),10);
- if(S.balance<min){toast("钱包只有 "+S.balance+" 分钟，先做任务赚时间");return;}
- if(S.usedToday+min>S.limit){toast("会超过今日上限 "+S.limit+" 分钟，选短一点");return;}
- S.playReq={device:getPlayDevice(),min:min,purpose:getPlayPurpose(),status:"pending"};
- save();hideSheet("playOverlay");render();
- toast("申请已提交，请家长批准（点右上角家长端）");
-};
-$("eyeBtn").onclick=function(){showSheet("eyeOverlay");};
-var eyeTimer=null;
-$("eyeStart").onclick=function(){
- var n=20;$("eyeBig").textContent=n;clearInterval(eyeTimer);
- eyeTimer=setInterval(function(){n--;$("eyeBig").textContent=Math.max(0,n);
-   if(n<=0){clearInterval(eyeTimer);$("eyeBig").textContent="好啦";toast("护眼完成，眼睛谢谢你");}},1000);
-};
-$("timerHide").onclick=function(){hideSheet("timerOverlay");};
-$("timerEnd").onclick=function(){endSession(false);};
-$("ageSeg").addEventListener("click",function(e){
- var b=e.target.closest("[data-age]");if(!b)return;
- S.age=b.getAttribute("data-age");save();render();
+function drawAdjust(){
+ showSheet('<h2>改时长后通过</h2><p class="hint">按 5 分钟调整，确认后按新时长发放/批准。</p>'+
+ '<div style="text-align:center;padding:14px 0"><span class="stepper"><button type="button" data-act="adjustStep" data-v="-5">−</button>'+
+ '<b>'+sheetState.adjustMin+' 分钟</b><button type="button" data-act="adjustStep" data-v="5">+</button></span></div>'+
+ sheetActions("按 "+sheetState.adjustMin+" 分钟通过","adjustDo"));
+}
+$("modeBtn").addEventListener("click",function(){
+ if(parentMode){parentMode=false;tab="home";render();toast("已回到孩子端");}
+ else openPin(null);
 });
-
-/* ---------- wishes form ---------- */
-$("wishSave").onclick=function(){
- var name=$("wishName").value.trim(),stars=parseInt($("wishStars").value,10),note=$("wishNote").value.trim();
- if(!name){toast("先写下愿望名称");$("wishName").focus();return;}
- if(!stars||stars<1){toast("星星数至少 1");return;}
- if(editingWish){
-   var w=S.wishes.find(function(x){return x.id===editingWish;});
-   if(w){w.name=name;w.stars=stars;w.note=note;}
-   toast("愿望已更新");
- }else{
-   S.wishes.unshift({id:uid(),name:name,stars:stars,note:note});
-   toast("新愿望已写好，努力攒星星吧");
- }
- cancelEditWish();save();render();
-};
-$("wishCancel").onclick=cancelEditWish;
-
-/* ---------- parent actions ---------- */
-$("approveAll").onclick=function(){
- var ids=S.pending.map(function(p){return p.id;});
- if(S.playReq&&S.playReq.status==="pending")ids.push("__play");
- ids.forEach(function(id){
-   if(id==="__play"){if(S.playReq)S.playReq.status="approved";}
-   else{
-     var i=S.pending.findIndex(function(p){return p.id===id;});
-     if(i>=0){var p=S.pending.splice(i,1)[0];
-       if(p.kind==="task"){S.taskState[p.taskId]="done";S.balance+=p.min;S.stars+=p.stars;
-         S.earnedToday+=p.min;S.tasksDoneToday++;}}
-   }
- });
- save();render();toast("全部通过，时间已进钱包");
-};
-$("manualAdd").onclick=function(){
- var min=parseInt($("manualMin").value,10);
- if(!min||min<1){toast("填一下分钟数");return;}
- var now=new Date();
- S.usage.unshift({id:uid(),device:getManualDevice(),purpose:"其他 App（补记）",
-   plannedMin:min,actualMin:min,date:todayStr(),
-   time:String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),manual:true});
- S.usedToday+=min;$("manualMin").value="";
- save();render();toast("已补记 "+min+" 分钟");
-};
-$("ctAdd").onclick=function(){
- var name=$("ctName").value.trim(),min=parseInt($("ctMin").value,10),stars=parseInt($("ctStars").value,10)||0;
- if(!name){toast("先写任务名称");return;}
- if(!min||min<1){toast("奖励分钟至少 1");return;}
- S.customTasks.push({id:"ct-"+uid(),name:name,sub:"家长添加的任务",min:min,stars:stars,icon:"i-star"});
- $("ctName").value="";save();render();toast("任务已添加，孩子端能看到");
-};
-function fillSettings(){
- $("setName").value=S.name;$("setLimit").value=S.limit;$("setPin").value=S.pin;
- $("setBanStart").value=S.banStart;$("setBanEnd").value=S.banEnd;
-}
-$("setSave").onclick=function(){
- var name=$("setName").value.trim(),limit=parseInt($("setLimit").value,10),pin=$("setPin").value.trim();
- if(name)S.name=name;
- if(limit>=10&&limit<=480)S.limit=limit;
- if(/^\d{4}$/.test(pin))S.pin=pin;else{toast("PIN 要是 4 位数字");return;}
- if($("setBanStart").value)S.banStart=$("setBanStart").value;
- if($("setBanEnd").value)S.banEnd=$("setBanEnd").value;
- save();render();toast("设置已保存");
-};
-
-/* ---------- feedback / data ---------- */
-$("feedbackSave").onclick=function(){S.feedback=$("feedback").value;save();toast("反馈已保存在本机");};
-$("feedbackCopy").onclick=function(){
- S.feedback=$("feedback").value;save();
- var text="【成长时间银行测试反馈】\n设备："+DEV.type+"（"+DEV.os+"）\n孩子年龄档："+S.age+
-   "\n今日赚 "+S.earnedToday+" 分钟 / 已用 "+S.usedToday+" 分钟\n反馈："+(S.feedback||"（未填写）");
- function done(){toast("反馈已复制，粘贴发给我们就行");}
- if(navigator.clipboard&&navigator.clipboard.writeText){
-   navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
- }else{fallbackCopy(text);done();}
-};
-function fallbackCopy(text){
- var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
- ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);
-}
-function download(name,content,type){
- var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
- var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
- document.body.appendChild(a);a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);
-}
-$("exportHtml").onclick=function(){
- download("成长时间银行-免登录测试版.html","<!doctype html>\n"+document.documentElement.outerHTML,"text/html;charset=utf-8");
- toast("离线版已下载，不用网络不用登录也能打开");
-};
-$("exportData").onclick=function(){
- download("成长时间银行-数据备份.json",JSON.stringify(S,null,2),"application/json");
- toast("数据已导出");
-};
-$("importDataBtn").onclick=function(){$("importFile").click();};
-$("importFile").addEventListener("change",function(){
- var f=this.files[0];if(!f)return;
- var r=new FileReader();
- r.onload=function(){
-   try{var d=JSON.parse(r.result);
-     if(!d||d.v!==1)throw new Error("bad");
-     S=d;rolloverDay();save();parentMode=false;gotoTab("home");toast("数据导入成功");
-   }catch(e){toast("这个文件不是有效的备份");}
- };
- r.readAsText(f);this.value="";
+$("timerHide").addEventListener("click",hideTimer);
+$("timerEnd").addEventListener("click",function(){endSession(false);});
+$("sheetOverlay").addEventListener("click",function(e){if(e.target===$("sheetOverlay"))hideSheet();});
+document.addEventListener("change",function(e){
+ if(e.target.id==="importFile"&&e.target.files&&e.target.files[0]){
+  var r=new FileReader();
+  r.onload=function(){try{var data=JSON.parse(r.result);
+    if(data&&data.v===2){S=Object.assign(defaultState(),data);save();render();toast("数据导入成功");}
+    else toast("文件格式不对");}catch(err){toast("导入失败，文件损坏");}};
+  r.readAsText(e.target.files[0]);}
 });
-$("resetData").onclick=function(){
- if(this.getAttribute("data-arm")==="1"){
-   S=defaultState();parentMode=false;editingWish=null;cancelEditWish();
-   save();gotoTab("home");this.removeAttribute("data-arm");this.textContent="清空重来";
-   toast("已清空，重新开始");
- }else{
-   this.setAttribute("data-arm","1");this.textContent="再点一次确认清空";
-   var btn=this;setTimeout(function(){btn.removeAttribute("data-arm");btn.textContent="清空重来";},3500);
- }
-};
-
-/* ---------- init ---------- */
-fillSettings();
 render();
-if(S.session){
- if(Date.now()>=S.session.endTs)endSession(true);
- else{tickTimer();toast("上次的游玩计时还在继续");}
-}
-window.addEventListener("resize",function(){DEV=detectDevice();renderDevice();});
-})();
-</script>
-
-<script>
-/* age games + report enhancement */
-(function(){
- function ensure(){ if(!S.game)S.game={date:todayStr(),plays:0,badges:0,enabled:true,best:{}}; if(S.game.date!==todayStr()){S.game.date=todayStr();S.game.plays=0;} if(!S.interests)S.interests=[]; }
- function limit(){return S.age==="6-8"?2:3;}
- function names(){return {"6-8":"记忆配对 · 看图识字","9-11":"数学挑战 · 科学问答","12-14":"策略序列 · 专注反应"}[S.age];}
- window.renderGames=function(){ ensure(); var h=document.getElementById("gameHint"),b=document.getElementById("gameBox"); if(!h)return;
-  h.textContent=S.age+" 岁专属："+names()+"。完成1个真实任务解锁，每天最多 "+limit()+" 关，今天已玩 "+S.game.plays+" 关，徽章 "+S.game.badges+" 枚。奖励只有星星和徽章。";
-  if(!S.game.enabled){b.innerHTML='<div class="empty">家长已关闭小游戏</div>';return;}
-  if(S.tasksDoneToday<1){b.innerHTML='<div class="empty">先完成并通过1个真实任务，就能解锁闯关</div>';return;}
-  if(S.game.plays>=limit()){b.innerHTML='<div class="empty">今天闯关次数用完啦，明天再来，保护眼睛</div>';return;}
-  b.innerHTML='<button class="btn" type="button" onclick="startGame()">开始闯关</button>';
- };
- function win(msg){ ensure(); S.game.plays++; S.game.badges++; S.stars+=2; save(); render(); document.getElementById("gameBox").innerHTML='<div class="empty">'+msg+'<br>获得 ★2 和徽章1枚</div>'; }
- window.startGame=function(){ ensure(); var b=document.getElementById("gameBox");
-  if(S.age==="6-8"){ var chars=["山","水","花","月","山","水","花","月"].sort(function(){return Math.random()-.5}); var open=[],done=0;
-   b.innerHTML='<p class="hint">点开两张一样的字配对</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+chars.map(function(c,i){return '<button class="btn soft" style="font-size:24px;min-height:56px" data-i="'+i+'">?</button>'}).join("")+'</div>';
-   b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){var i=+btn.dataset.i; if(btn.disabled||open.length>=2)return; btn.textContent=chars[i]; open.push(btn);
-    if(open.length===2){ if(chars[+open[0].dataset.i]===chars[+open[1].dataset.i]){open.forEach(function(x){x.disabled=true});done+=2;open=[]; if(done===8)win("配对全部完成，真棒！");}
-     else setTimeout(function(){open.forEach(function(x){x.textContent="?"});open=[]},700); } };});
-  } else if(S.age==="9-11"){ var qs=[["12×8 等于多少？",["96","86","108"],0],["水变成冰叫什么？",["蒸发","凝固","融化"],1],["36÷4+5 等于多少？",["12","14","15"],1],["植物靠什么制造养分？",["月光","光合作用","风"],1],["下一个数：2,6,12,20,?",["28","30","32"],1]]; var idx=0,score=0;
-   function show(){ if(idx>=qs.length){ if(score>=4)win("答对 "+score+"/5，闯关成功！"); else {S.game.plays++;save();render();b.innerHTML='<div class="empty">答对 '+score+'/5，再练练明天挑战</div>';} return;}
-    var q=qs[idx]; b.innerHTML='<p><b>第'+(idx+1)+'题：'+q[0]+'</b></p>'+q[1].map(function(a,i){return '<button class="btn soft" style="display:block;width:100%;margin:8px 0" data-i="'+i+'">'+a+'</button>'}).join("");
-    b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){if(+btn.dataset.i===q[2])score++;idx++;show();}}); } show();
-  } else { var seq=[3,7,13,21]; b.innerHTML='<p><b>策略序列：3, 7, 13, 21, 下一个是？</b></p>'+[29,31,33].map(function(a){return '<button class="btn soft" style="display:block;width:100%;margin:8px 0" data-v="'+a+'">'+a+'</button>'}).join("");
-   b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){ if(btn.dataset.v==="31")win("推理正确，专注力满分！"); else {S.game.plays++;save();render();b.innerHTML='<div class="empty">差一点，规律是每次多加2，明天再挑战</div>';} };});
-  }
- };
- function renderExtra(){ ensure();
-  var tags=["运动","搭建机械","科学实验","编程","绘画","音乐","阅读","舞蹈","手作烘焙","自然户外","桌游","球类"];
-  var c=document.getElementById("interestChips"); if(c)c.innerHTML=tags.map(function(t){return '<button type="button" class="chip'+(S.interests.indexOf(t)>=0?" on":"")+'" data-t="'+t+'">'+t+'</button>'}).join("");
-  if(c)c.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){var t=btn.dataset.t,i=S.interests.indexOf(t); if(i>=0)S.interests.splice(i,1);else S.interests.push(t); save(); renderExtra();};});
-  var r=document.getElementById("growthReport"); if(r)r.innerHTML='<p>成长小树：'+(S.stars>=50?"大树":S.stars>=25?"小树":"幼苗")+' · ★'+S.stars+' 星</p><p>今日完成任务 '+S.tasksDoneToday+' 个，赚取 '+S.earnedToday+' 分钟，已用 '+S.usedToday+' 分钟</p><p>闯关徽章 '+(S.game?S.game.badges:0)+' 枚 · 打开次数 '+(S.opens||0)+' 次</p><p class="hint">家长可在家长端关闭小游戏（测试版：长按闯关标题切换）</p>';
-  renderGames();
- }
- var oldRender=render; render=function(){oldRender(); renderExtra();};
- document.addEventListener("DOMContentLoaded",renderExtra); renderExtra();
- var title=document.querySelector("#ageGamesCard h2"); if(title)title.ondblclick=function(){ensure();S.game.enabled=!S.game.enabled;save();render();};
-})();
+if(S.session)showTimer();
 </script>
 </body>
 </html>
