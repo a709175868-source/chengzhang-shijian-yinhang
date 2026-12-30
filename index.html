@@ -291,7 +291,18 @@ section.page.on{display:block}
       <p class="hint">和爸爸妈妈一起完成，奖励更多，也更开心。</p>
       <div id="togetherList"></div>
     </div>
+    <div class="card" id="ageGamesCard">
+      <h2>学习闯关小游戏</h2>
+      <p class="hint" id="gameHint"></p>
+      <div id="gameBox"></div>
+    </div>
+    <div class="card">
+      <h2>我的兴趣标签</h2>
+      <p class="hint">自己选喜欢的，任务会优先推荐相关内容，不按性别锁定。</p>
+      <div class="chips" id="interestChips"></div>
+    </div>
   </section>
+
 
   <!-- WISHES -->
   <section class="page" id="page-wishes">
@@ -367,7 +378,7 @@ section.page.on{display:block}
   </section>
 
   <!-- MINE -->
-  <section class="page" id="page-mine">
+  <section class="page" id="page-mine"><div class="card" style="margin-top:0"><h2>成长报告</h2><div id="growthReport"></div></div>
     <div class="card" style="margin-top:0">
       <h2><svg class="ic"><use href="#i-phone"/></svg>本机设备检测</h2>
       <p class="hint">打开页面自动检测，不用登录、不用授权。</p>
@@ -1104,6 +1115,47 @@ if(S.session){
  else{tickTimer();toast("上次的游玩计时还在继续");}
 }
 window.addEventListener("resize",function(){DEV=detectDevice();renderDevice();});
+})();
+</script>
+
+<script>
+/* age games + report enhancement */
+(function(){
+ function ensure(){ if(!S.game)S.game={date:todayStr(),plays:0,badges:0,enabled:true,best:{}}; if(S.game.date!==todayStr()){S.game.date=todayStr();S.game.plays=0;} if(!S.interests)S.interests=[]; }
+ function limit(){return S.age==="6-8"?2:3;}
+ function names(){return {"6-8":"记忆配对 · 看图识字","9-11":"数学挑战 · 科学问答","12-14":"策略序列 · 专注反应"}[S.age];}
+ window.renderGames=function(){ ensure(); var h=document.getElementById("gameHint"),b=document.getElementById("gameBox"); if(!h)return;
+  h.textContent=S.age+" 岁专属："+names()+"。完成1个真实任务解锁，每天最多 "+limit()+" 关，今天已玩 "+S.game.plays+" 关，徽章 "+S.game.badges+" 枚。奖励只有星星和徽章。";
+  if(!S.game.enabled){b.innerHTML='<div class="empty">家长已关闭小游戏</div>';return;}
+  if(S.tasksDoneToday<1){b.innerHTML='<div class="empty">先完成并通过1个真实任务，就能解锁闯关</div>';return;}
+  if(S.game.plays>=limit()){b.innerHTML='<div class="empty">今天闯关次数用完啦，明天再来，保护眼睛</div>';return;}
+  b.innerHTML='<button class="btn" type="button" onclick="startGame()">开始闯关</button>';
+ };
+ function win(msg){ ensure(); S.game.plays++; S.game.badges++; S.stars+=2; save(); render(); document.getElementById("gameBox").innerHTML='<div class="empty">'+msg+'<br>获得 ★2 和徽章1枚</div>'; }
+ window.startGame=function(){ ensure(); var b=document.getElementById("gameBox");
+  if(S.age==="6-8"){ var chars=["山","水","花","月","山","水","花","月"].sort(function(){return Math.random()-.5}); var open=[],done=0;
+   b.innerHTML='<p class="hint">点开两张一样的字配对</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">'+chars.map(function(c,i){return '<button class="btn soft" style="font-size:24px;min-height:56px" data-i="'+i+'">?</button>'}).join("")+'</div>';
+   b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){var i=+btn.dataset.i; if(btn.disabled||open.length>=2)return; btn.textContent=chars[i]; open.push(btn);
+    if(open.length===2){ if(chars[+open[0].dataset.i]===chars[+open[1].dataset.i]){open.forEach(function(x){x.disabled=true});done+=2;open=[]; if(done===8)win("配对全部完成，真棒！");}
+     else setTimeout(function(){open.forEach(function(x){x.textContent="?"});open=[]},700); } };});
+  } else if(S.age==="9-11"){ var qs=[["12×8 等于多少？",["96","86","108"],0],["水变成冰叫什么？",["蒸发","凝固","融化"],1],["36÷4+5 等于多少？",["12","14","15"],1],["植物靠什么制造养分？",["月光","光合作用","风"],1],["下一个数：2,6,12,20,?",["28","30","32"],1]]; var idx=0,score=0;
+   function show(){ if(idx>=qs.length){ if(score>=4)win("答对 "+score+"/5，闯关成功！"); else {S.game.plays++;save();render();b.innerHTML='<div class="empty">答对 '+score+'/5，再练练明天挑战</div>';} return;}
+    var q=qs[idx]; b.innerHTML='<p><b>第'+(idx+1)+'题：'+q[0]+'</b></p>'+q[1].map(function(a,i){return '<button class="btn soft" style="display:block;width:100%;margin:8px 0" data-i="'+i+'">'+a+'</button>'}).join("");
+    b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){if(+btn.dataset.i===q[2])score++;idx++;show();}}); } show();
+  } else { var seq=[3,7,13,21]; b.innerHTML='<p><b>策略序列：3, 7, 13, 21, 下一个是？</b></p>'+[29,31,33].map(function(a){return '<button class="btn soft" style="display:block;width:100%;margin:8px 0" data-v="'+a+'">'+a+'</button>'}).join("");
+   b.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){ if(btn.dataset.v==="31")win("推理正确，专注力满分！"); else {S.game.plays++;save();render();b.innerHTML='<div class="empty">差一点，规律是每次多加2，明天再挑战</div>';} };});
+  }
+ };
+ function renderExtra(){ ensure();
+  var tags=["运动","搭建机械","科学实验","编程","绘画","音乐","阅读","舞蹈","手作烘焙","自然户外","桌游","球类"];
+  var c=document.getElementById("interestChips"); if(c)c.innerHTML=tags.map(function(t){return '<button type="button" class="chip'+(S.interests.indexOf(t)>=0?" on":"")+'" data-t="'+t+'">'+t+'</button>'}).join("");
+  if(c)c.querySelectorAll("button").forEach(function(btn){btn.onclick=function(){var t=btn.dataset.t,i=S.interests.indexOf(t); if(i>=0)S.interests.splice(i,1);else S.interests.push(t); save(); renderExtra();};});
+  var r=document.getElementById("growthReport"); if(r)r.innerHTML='<p>成长小树：'+(S.stars>=50?"大树":S.stars>=25?"小树":"幼苗")+' · ★'+S.stars+' 星</p><p>今日完成任务 '+S.tasksDoneToday+' 个，赚取 '+S.earnedToday+' 分钟，已用 '+S.usedToday+' 分钟</p><p>闯关徽章 '+(S.game?S.game.badges:0)+' 枚 · 打开次数 '+(S.opens||0)+' 次</p><p class="hint">家长可在家长端关闭小游戏（测试版：长按闯关标题切换）</p>';
+  renderGames();
+ }
+ var oldRender=render; render=function(){oldRender(); renderExtra();};
+ document.addEventListener("DOMContentLoaded",renderExtra); renderExtra();
+ var title=document.querySelector("#ageGamesCard h2"); if(title)title.ondblclick=function(){ensure();S.game.enabled=!S.game.enabled;save();render();};
 })();
 </script>
 </body>
